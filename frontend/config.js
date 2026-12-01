@@ -15,7 +15,7 @@ export const CONFIG = Object.freeze({
   decimals: 18,
   participationWei: '1000000000000000',
   initialSupply: 2000000,
-  initialDailyEmission: 7200,
+  initialDailyEmission: 10000,
   lockDays: 30,
   maxWhitelistBatch: 100
 });

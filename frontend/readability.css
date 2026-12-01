@@ -16,6 +16,7 @@
 .referral-seal{pointer-events:none}
 .table-wrap{position:relative}
 .sr-only{padding:0!important;border:0;clip-path:inset(50%)}
+.network-grid>article,.emission-chart>div{min-width:0}
 @media(max-width:680px){
   .preview-banner>span:not(.banner-symbol){font-size:12px}
   .preview-banner{padding:8px 12px}
@@ -37,3 +38,4 @@
   .input-button{flex-wrap:wrap}
   .input-button input{flex-basis:100%;font-size:14px}
 }
+@media(max-width:370px){.emission-chart{gap:12px}}

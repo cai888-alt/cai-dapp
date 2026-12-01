@@ -71,6 +71,8 @@ try {
   await page.goto(base);
   await page.locator('.caishen').evaluate(img => img.decode());
   assert.equal(await page.locator('#stat-addresses').textContent(), '—');
+  assert((await page.locator('.stats-strip .stat').nth(1).textContent()).includes('10,000'));
+  assert.deepEqual(await page.locator('.emission-chart b').allTextContents(),['10,000','5,000','2,500','1,250','625']);
   assert(await page.locator('#claim-all').isDisabled());
   assert.deepEqual(await page.evaluate(() => window.walletCalls), []);
   await noOverflow(page, 'desktop');
@@ -180,6 +182,7 @@ try {
   await page.goto(base + 'rules.html');
   await noOverflow(page, 'mobile rules');
   assert((await page.locator('body').textContent()).includes('提前买入'));
+  assert.deepEqual((await page.locator('.legal-content table tbody tr td:last-child').allTextContents()).map(value=>value.split(' ')[0]),['10,000','5,000','2,500','1,250','625']);
   await page.locator('#test-sound').click();
   await page.waitForFunction(()=>window.audioStarts.length>0);
   assert(await page.locator('#music-toggle').isVisible());

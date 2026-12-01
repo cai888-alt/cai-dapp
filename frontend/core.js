@@ -1,3 +1,5 @@
+import { CONFIG } from './config.js';
+
 export const UNIT = 10n ** 18n;
 export const DAY_MS = 86400000;
 export const OFFSET_MS = 8 * 3600000;
@@ -14,7 +16,7 @@ export function dateLabel(day) {
 }
 export function dailyEmission(dayIndex) {
   if (!Number.isSafeInteger(dayIndex) || dayIndex < 0) return 0n;
-  return 7200n * UNIT / (2n ** BigInt(Math.min(4, Math.floor(dayIndex / 365))));
+  return BigInt(CONFIG.initialDailyEmission) * UNIT / (2n ** BigInt(Math.min(4, Math.floor(dayIndex / 365))));
 }
 export function rewardFor(emission, weight, totalWeight) {
   if (emission < 0n || weight < 0n || totalWeight < 0n || weight > totalWeight) throw new Error('奖励输入无效');
@@ -59,13 +61,14 @@ export function parseAddressList(input, validate = isHexAddress) {
 }
 export function createDemo(now = Date.now()) {
   const today = beijingDay(now);
+  const budget = dailyEmission(45);
   return {
     day: today, participated: false, referrer: null, phase: 2,
     rows: [
-      { day: today - 33, reward: parseUnits('72.142857142857142857'), claimed: false },
-      { day: today - 32, reward: parseUnits('68.571428571428571428'), claimed: false },
-      { day: today - 12, reward: parseUnits('65.842105263157894736'), claimed: false },
-      { day: today - 8, reward: parseUnits('62.608695652173913043'), claimed: false }
+      { day: today - 33, reward: rewardFor(budget,100n,10000n), claimed: false },
+      { day: today - 32, reward: rewardFor(budget,100n,10500n), claimed: false },
+      { day: today - 12, reward: rewardFor(budget,100n,11000n), claimed: false },
+      { day: today - 8, reward: rewardFor(budget,100n,11500n), claimed: false }
     ]
   };
 }
