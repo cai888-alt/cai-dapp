@@ -1,0 +1,39 @@
+/* Keep financial labels and interaction copy readable on small screens. */
+.preview-banner,.preview-banner button,.button-wallet,.hero .text-link,
+.ritual-facts>div>span,.action-note,.stage-indicator,.section-caption,
+.stat>span,.stat>small,.card-label,.card-description,.card-pair,
+.claim-card>small,.empty-state>small,.empty-state>p,
+.referral-intro>p:last-of-type,.referral-metrics>div>span,.referral-panel label,
+.field-note,.referrer-row span,.input-button .button,.text-button,
+.chain-panel dl>div,.chain-panel dd small,.steps-section p,
+.site-footer>div,.site-footer>p,.dialog-content label,
+.admin-status,.admin-feedback,.admin-grid label,.tabs button{font-size:14px}
+.hero-description,.legal-content p,.legal-content li{font-size:16px}
+.preview-banner{flex-wrap:wrap;column-gap:12px;row-gap:3px}
+.stat>small,.field-note,.action-note,.site-footer>p,.chain-panel dd small{color:#b69a8d}
+.section-caption{overflow-wrap:anywhere}
+.card-pair{flex-wrap:wrap}
+.referral-seal{pointer-events:none}
+.table-wrap{position:relative}
+.sr-only{padding:0!important;border:0;clip-path:inset(50%)}
+@media(max-width:680px){
+  .preview-banner>span:not(.banner-symbol){font-size:12px}
+  .preview-banner{padding:8px 12px}
+  .hero-actions{gap:16px}
+  .hero-actions>.button{min-width:0;flex:1}
+  .reward-grid{grid-template-columns:1fr}
+  .reward-number{font-size:32px}
+  .section-heading{flex-wrap:wrap}
+  .section-caption{max-width:100%;margin-top:0;text-align:left}
+  .stat>strong{font-size:25px}
+  .stat>strong em{font-size:14px}
+  .referral-seal{display:none}
+  .tabs{flex-wrap:wrap}
+  .referral-metrics{gap:28px}
+  .chain-panel dl>div{align-items:flex-start}
+  .chain-panel dt{max-width:48%}
+  .chain-panel dd{max-width:52%;overflow-wrap:anywhere}
+  .site-footer>div{gap:14px}
+  .input-button{flex-wrap:wrap}
+  .input-button input{flex-basis:100%;font-size:14px}
+}
