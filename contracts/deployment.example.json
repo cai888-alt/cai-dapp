@@ -1,0 +1,14 @@
+{
+  "status": "local-test-draft-not-deployed",
+  "productionReady": false,
+  "targetChainId": 56,
+  "manager": "0x099a540C506690FfE570E9844741747B6B03D331",
+  "reserveWallet": "0x099a540C506690FfE570E9844741747B6B03D331",
+  "initialLPHolder": "0x099a540C506690FfE570E9844741747B6B03D331",
+  "routerAddress": null,
+  "startAt": null,
+  "miningWhitelist": [],
+  "earlyBuyers": [],
+  "initialPoolBNB": "1",
+  "initialPoolCAI": "1000000"
+}

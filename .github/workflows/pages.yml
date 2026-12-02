@@ -15,13 +15,22 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - name: Install pinned contract tooling
+        run: pnpm install --frozen-lockfile
       - name: Check preview assets and no-write boundary
         run: node scripts/check.mjs
       - name: Check calculation and interaction logic
         run: node --test tests/core.test.mjs
       - name: Build static preview
         run: node scripts/build.mjs
+      - name: Compile the testnet deployment bundle
+        run: pnpm contracts:compile
+      - name: Check testnet-only wallet guards
+        run: pnpm test:testnet
+      - name: Build separate chain-97 deployment tool
+        run: pnpm build:testnet
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

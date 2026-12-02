@@ -2,12 +2,28 @@
   "name": "cai-dapp-preview",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.25.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "test": "node --test tests/core.test.mjs",
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
-    "test:browser": "node scripts/smoke.mjs"
+    "test:browser": "node scripts/smoke.mjs",
+    "contracts:compile": "node scripts/compile-contracts.mjs",
+    "test:contracts": "node scripts/compile-contracts.mjs && node --test tests/contracts.test.mjs",
+    "test:testnet": "node --test tests/testnet-safety.test.mjs",
+    "bsc:preflight": "node scripts/bsc-preflight.mjs testnet",
+    "build:testnet": "node scripts/build-testnet.mjs",
+    "test:bsc-fork": "node scripts/test-bsc-fork.mjs testnet",
+    "test:testnet-browser": "node scripts/test-testnet-browser.mjs"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.6.1",
+    "@uniswap/v2-core": "1.0.1",
+    "@uniswap/v2-periphery": "1.1.0-beta.0",
+    "ethers": "6.17.0",
+    "hardhat": "3.24.0",
+    "solc": "0.8.30"
   }
 }

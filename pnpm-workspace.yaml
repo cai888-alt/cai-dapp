@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: false
+minimumReleaseAgeExclude:
+  - '@nomicfoundation/hardhat-utils@5.3.0'
+  - hardhat@3.24.0

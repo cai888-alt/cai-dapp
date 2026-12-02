@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-02T04:57:11.455Z",
+  "chainId": 97,
+  "blockNumber": 146069002,
+  "blockHash": "0x6f4838a943c1bcefdf86b5cb6405c149704fe29182fcde3aeb0e3ff4380f51d0",
+  "dependencies": [
+    { "address": "0x9Ac64Cc6e4415144C455BD8E4837Fea55603e5c3", "codeHash": "0x93c0b1ccbdd30506c426dd57235935fba922780418fc741e3d655129e56da292" },
+    { "address": "0xB7926C0430Afb07AA7DEfDE6DA862aE0Bde767bc", "codeHash": "0x89ab0196a2e94318ee05bbcabe4861208dfa1e3ce52aabb25da1bf2bde8e6987" },
+    { "address": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd", "codeHash": "0xb7d84205eaaf83ce7b3940c6beaad6d22790255e34a9a2b486aa8cdfff118fe6" }
+  ]
+}
