@@ -31,6 +31,10 @@ jobs:
         run: pnpm test:testnet
       - name: Build separate chain-97 deployment tool
         run: pnpm build:testnet
+      - name: Check live DApp amount and unlock presentation
+        run: pnpm test:dapp
+      - name: Build the deployed testnet DApp
+        run: pnpm build:testnet-dapp
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,12 +1,13 @@
 # 財 DApp · GitHub Pages 前端预览
 
-红金财神主题的响应式前端，支持桌面与手机。这个版本用于确认界面与交互，**不收款、不签名、不发送链上交易，也未部署智能合约**。上线范围已确定为 GitHub Pages 免费预览。
+红金财神主题的响应式前端，支持桌面与手机。首页保持**不收款、不签名的主网预览**；独立的 [测试网 DApp](https://cai888-alt.github.io/cai-dapp/testnet/dapp/) 已接入公开 BSC 测试网合约，仅使用无实际价值的 tBNB（链 ID 97）。主网尚未部署。
 
 ## 已完成
 
-- 独立 [测试网部署工具](https://cai888-alt.github.io/cai-dapp/testnet/)：在手机钱包内置浏览器操作，只允许 BSC 测试网 97。准备测试币和操作步骤见 [测试网说明](contracts/TESTNET.md)。自动化交易仅在本地链执行，尚未公开部署。
+- [测试网 DApp](https://cai888-alt.github.io/cai-dapp/testnet/dapp/)：在手机钱包内置浏览器连接，可固定 0.001 tBNB 参与、确认推荐关系、查看真实奖励、逐日或分批领取。页面约每 15 秒读取最新链上数据；同一批统计固定到同一区块。成功回执达到 2 个确认后播放对应音效。首页提供入口。
+- 独立 [测试网部署管理工具](https://cai888-alt.github.io/cai-dapp/testnet/) 保持原入口。公开测试网部署、建池、白名单和启动已由项目钱包完成，地址及操作说明见 [测试网说明](contracts/TESTNET.md)。自动化交易始终只在隔离本地链执行。
 
-- Solidity 合约本地测试稿：每日挖矿、推荐、白名单、开盘控制、领取铸造和 V2 买币加池。代码及验证范围见 [合约说明](contracts/README.md)。尚未部署或独立审计，网页继续保持不收款预览。
+- Solidity 测试合约：每日挖矿、推荐、白名单、开盘控制、领取铸造和 V2 买币加池。代码及验证范围见 [合约说明](contracts/README.md)。已部署测试网，未完成独立审计。
 
 - 财神像、香炉、点香动画；点香成功播放清脆提示音，每次演示领取成功播放「恭喜发财」男声音频。语音文件随网站提供，不依赖设备是否安装中文声音。
 - 原创五声音阶国风轻音乐循环播放。首页和规则页均提供播放/暂停、音效开关、音量和「试听恭喜发财」按钮；领取语音播放时降低背景音乐音量。
@@ -54,12 +55,12 @@ node scripts/build.mjs
 
 预览页面的路径均为相对路径，已为 GitHub Pages 项目子目录设计。网站资源自托管，不依赖外部图片 CDN 或字体服务。工作流使用 GitHub 托管 runner，不需要付费服务器。
 
-GitHub Pages 使用范围参见 [官方限制说明](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)。这个部署维持无收款预览；正式交易 DApp 的合约与托管是后续独立工作，不能通过修改一个配置开关就变成可用的真实 DApp。
+GitHub Pages 使用范围参见 [官方限制说明](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)。首页维持无收款预览，测试入口只使用没有实际金融价值的测试币；正式主网交易 DApp 的托管与安全审查仍是独立工作。
 
 ## 目录
 
 ```text
-frontend/              唯一的网站发布目录
+frontend/              主网预览及共享图片、声音、样式
   app.js / core.js     页面交互 / 整数金额与日期计算
   wallet.js           仅只读钱包适配器
   config.js           已确认管理地址及空合约地址
@@ -67,6 +68,8 @@ frontend/              唯一的网站发布目录
   assets/             财神像与图标
   vendor/             固定版本 ethers 与许可证
 scripts/              本地服务、检查、构建、浏览器测试
+dapp/                 真实测试网 DApp，构建到 /testnet/dapp/
+testnet/              独立测试网部署与管理工具
 tests/                关键计算测试
 .github/workflows/    GitHub Pages 自动发布
 SPEC.md               用户已确认的业务规格

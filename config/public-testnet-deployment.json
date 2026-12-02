@@ -1,0 +1,11 @@
+{
+  "chainId": 97,
+  "mining": "0xB97d55129c8591A4d713BA8a36221c77F61EA3fa",
+  "token": "0x53ef37535826570D0dCBa284F6548FB29fd8677e",
+  "pair": "0x0ccD17735E9eE3fB5EfEbe54bbBc50aCA589610e",
+  "oracle": "0x12d5CCa4b3dCb98887d7F28BC6a31eda2F0DBcf5",
+  "manager": "0x099a540C506690FfE570E9844741747B6B03D331",
+  "deploymentHash": "0xe6c43a83d892fdae52c2e7832bc93070a7a08caf3c0c7506c043cbd8d1032b4b",
+  "deploymentBlock": 146075079,
+  "rpcUrls": ["https://bsc-testnet-dataseed.bnbchain.org", "https://bsc-testnet-rpc.publicnode.com"]
+}

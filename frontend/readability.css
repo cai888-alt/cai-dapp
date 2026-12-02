@@ -39,3 +39,5 @@
   .input-button input{flex-basis:100%;font-size:14px}
 }
 @media(max-width:370px){.emission-chart{gap:12px}}
+.preview-banner{flex-wrap:wrap}
+.preview-banner a{color:var(--gold-light);text-underline-offset:4px;white-space:nowrap}

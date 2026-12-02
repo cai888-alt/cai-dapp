@@ -16,7 +16,10 @@
     "bsc:preflight": "node scripts/bsc-preflight.mjs testnet",
     "build:testnet": "node scripts/build-testnet.mjs",
     "test:bsc-fork": "node scripts/test-bsc-fork.mjs testnet",
-    "test:testnet-browser": "node scripts/test-testnet-browser.mjs"
+    "test:testnet-browser": "node scripts/test-testnet-browser.mjs",
+    "build:testnet-dapp": "node scripts/build-testnet-dapp.mjs",
+    "test:dapp": "node --test tests/dapp.test.mjs",
+    "test:dapp-browser": "node scripts/test-dapp-browser.mjs"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "5.6.1",

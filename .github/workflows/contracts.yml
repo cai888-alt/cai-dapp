@@ -1,7 +1,7 @@
 name: Check contract draft
 on:
   push:
-    paths: ['contracts/**', 'config/**', 'testnet/**', 'tests/**', 'scripts/**', 'hardhat.config.js', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.github/workflows/contracts.yml']
+    paths: ['contracts/**', 'config/**', 'testnet/**', 'dapp/**', 'tests/**', 'scripts/**', 'hardhat.config.js', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.github/workflows/contracts.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -19,4 +19,5 @@ jobs:
       - run: pnpm test:contracts
       - run: pnpm test
       - run: pnpm test:testnet
+      - run: pnpm test:dapp
       - run: pnpm check
