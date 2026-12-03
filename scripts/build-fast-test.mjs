@@ -57,7 +57,8 @@ managementHTML = one(managementHTML, '<main>', '<main><section class="card"><h2>
 managementHTML = one(managementHTML, 'type="datetime-local" step="86400"', 'type="datetime-local" step="60" readonly');
 managementHTML = one(managementHTML, '>安排启动</button>', '>安排约 2～3 分钟后启动</button>');
 managementHTML = one(managementHTML, '只能安排一次。真实测试网按照实际时间运行；第 d 天奖励在当日结束满 30 天后才能领取。', '只能安排一次，点击时按最新区块计算未来整分钟。每个测试周期结束后锁定 30 分钟，链上到期才能领取；不能手动提前解锁。');
-fs.writeFileSync(path.join(root, 'index.html'), periodCopy(managementHTML));
+const fastManagement = periodCopy(managementHTML).replace('原有测试池、测试財和 30 分钟奖励仍在原合约。', '原有测试池、测试財和 30 天奖励仍在原合约。');
+fs.writeFileSync(path.join(root, 'index.html'), fastManagement);
 
 const dappRoot = path.join(root, 'dapp');
 fs.cpSync('dist/testnet/dapp', dappRoot, { recursive: true });
