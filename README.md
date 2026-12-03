@@ -4,6 +4,8 @@
 
 ## 已完成
 
+- 独立 [30 分钟加速测试入口](https://cai888-alt.github.io/cai-dapp/testnet/fast/)：只在链 97 部署新的 `CaiMiningFast`，每期 1 分钟、期末后锁定 30 分钟。原始合约不修改；新合约需用户手机钱包签名部署和另建 1 tBNB 初始池。部署后页面生成对应财神 DApp 链接，步骤见 [加速测试说明](contracts/FAST_TEST.md)。
+
 - [测试网 DApp](https://cai888-alt.github.io/cai-dapp/testnet/dapp/)：在手机钱包内置浏览器连接，可固定 0.001 tBNB 参与、确认推荐关系、查看真实奖励、逐日或分批领取。页面约每 15 秒读取最新链上数据；同一批统计固定到同一区块。成功回执达到 2 个确认后播放对应音效。首页提供入口。
 - 独立 [测试网部署管理工具](https://cai888-alt.github.io/cai-dapp/testnet/) 保持原入口。公开测试网部署、建池、白名单和启动已由项目钱包完成，地址及操作说明见 [测试网说明](contracts/TESTNET.md)。自动化交易始终只在隔离本地链执行。
 

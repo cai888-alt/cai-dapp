@@ -16,6 +16,9 @@ export class CaiClient {
   constructor(bundle, deployment) {
     if (bundle.network.chainId !== 97 || deployment.chainId !== 97) throw new Error('本页面只支持 BSC 测试网。');
     this.bundle = bundle; this.deployment = deployment; this.version = 0; this.account = null; this.wallet = null;
+    this.fast = bundle.profile?.kind === 'accelerated-testnet';
+    this.period = this.fast ? 60n : 86400n;
+    this.lockPeriods = 30n;
     this.providers = deployment.rpcUrls.map(url => {
       const request = new FetchRequest(url); request.timeout = 12000;
       return new JsonRpcProvider(request, 97, { staticNetwork: true, batchMaxCount: 1, cacheTimeout: -1 });
@@ -39,6 +42,8 @@ export class CaiClient {
     });
     for (const dependency of this.bundle.dependencies) if (keccak256(await provider.getCode(dependency.address)) !== dependency.codeHash) throw new Error('PancakeSwap 代码核验失败。');
     const { mining, token, oracle } = this.contracts(provider);
+    const [period, lock] = await Promise.all([mining.DAY(), mining.LOCK_DAYS()]);
+    if (period !== this.period || lock !== this.lockPeriods || this.fast && !await mining.FAST_TEST()) throw new Error('链上时间规则与当前页面不符，已停止操作。');
     const values = await Promise.all([mining.token(), mining.pair(), mining.oracle(), mining.router(), mining.wrappedNative(), token.controller(), token.pair(), oracle.pair()]);
     const expected = [this.deployment.token, this.deployment.pair, this.deployment.oracle, this.bundle.network.router, this.bundle.network.wrappedNative, this.deployment.mining, this.deployment.pair, this.deployment.pair];
     if (values.some((value, i) => !same(value, expected[i]))) throw new Error('合约关联地址与已核验部署不符。');
@@ -63,11 +68,12 @@ export class CaiClient {
       const [start, phase, initialized, supply, pending, pairing, claimed, unique, participations, received, lpLocked, lpHolder, bounds, reserves, token0] = await Promise.all([
         mining.startAt(at), mining.phase(at), mining.poolInitialized(at), token.totalSupply(at), mining.pendingBNB(at), mining.liquidityBNB(at), mining.totalClaimed(at), mining.uniqueParticipants(at), mining.totalParticipations(at), mining.totalReceivedBNB(at), mining.totalLPLocked(at), mining.initialLPHolder(at), mining.rewardBudgetBounds(at), pair.getReserves(at), pair.token0(at),
       ]);
-      const day = start > 0n && BigInt(block.timestamp) >= start ? (BigInt(block.timestamp) - start) / 86400n : null;
+      const period = this.period;
+      const day = start > 0n && BigInt(block.timestamp) >= start ? (BigInt(block.timestamp) - start) / period : null;
       const [participants, totalWeight, budget, holderLP] = await Promise.all([
         day === null ? 0n : mining.participants(day, at), day === null ? 0n : mining.totalWeight(day, at), mining.rewardBudget(day ?? 0n, at), pair.balanceOf(lpHolder, at),
       ]);
-      const result = { version, account, block: block.number, timestamp: block.timestamp, loadedAt: Date.now(), start, phase: Number(phase), initialized, day, supply, pending, pairing, claimed, unique, participations, received, lpLocked, holderLP, bounds, participants, totalWeight, budget, nativeReserve: reserves[same(token0, this.deployment.token) ? 1 : 0], tokenReserve: reserves[same(token0, this.deployment.token) ? 0 : 1] };
+      const result = { version, account, period, block: block.number, timestamp: block.timestamp, loadedAt: Date.now(), start, phase: Number(phase), initialized, day, supply, pending, pairing, claimed, unique, participations, received, lpLocked, holderLP, bounds, participants, totalWeight, budget, nativeReserve: reserves[same(token0, this.deployment.token) ? 1 : 0], tokenReserve: reserves[same(token0, this.deployment.token) ? 0 : 1] };
       if (!account) return result;
       const [count, referrer, whitelisted, balance, tokenBalance, participated, userWeight, children] = await Promise.all([
         mining.participationCount(account, at), mining.referrer(account, at), mining.miningWhitelist(account, at), provider.getBalance(account, block.number), token.balanceOf(account, at), day === null ? false : mining.participated(day, account, at), day === null ? 0n : mining.weightOf(account, day, at), day === null ? 0n : mining.activeChildren(day, account, at),
@@ -81,11 +87,11 @@ export class CaiClient {
       const days = Array.from(await mining.participationDays(account, offset, end - offset, at)).reverse();
       const rows = await parallelMap(days, async d => {
         const [reward, claimed] = await Promise.all([mining.rewardOf(account, d, at), mining.claimed(d, account, at)]);
-        return { day: d, reward, claimed, unlock: Number(start + (d + 31n) * 86400n) };
+        return { day: d, reward, claimed, unlock: Number(start + (d + 31n) * period) };
       });
       // At most 30 ended participation days can still be locked. Include today too.
       const recent = await mining.participationDays(account, Math.max(0, Number(count) - 31), 31, at);
-      const nextUnlock = recent.map(d => Number(start + (d + 31n) * 86400n)).filter(t => t > block.timestamp && t < Number(start + ((day ?? 0n) + 31n) * 86400n)).sort((a, b) => a - b)[0] ?? null;
+      const nextUnlock = recent.map(d => Number(start + (d + 31n) * period)).filter(t => t > block.timestamp && t < Number(start + ((day ?? 0n) + 31n) * period)).sort((a, b) => a - b)[0] ?? null;
       return { ...result, user: { count, referrer, whitelisted, balance, tokenBalance, participated, weight: userWeight, children: participated ? children : 0n, sums, rows, nextUnlock, page: currentPage, pageCount } };
     });
     if (this.version !== version || !same(account, this.account) && account !== this.account) throw new Error('账户已变化，已丢弃旧账户数据。');

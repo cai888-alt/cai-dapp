@@ -3,6 +3,7 @@ import { amount, short, date, weight, rowState } from './format.js';
 import { getAddress, isAddress, ZeroAddress } from './vendor/ethers.min.js';
 import { availableWallets } from '../../wallet.js';
 import { sound } from '../../audio-controls.js';
+import { resolveDeployment } from './deployment.js';
 
 const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
@@ -109,12 +110,13 @@ function renderAccount() {
   for (const [id, value] of [['estimated-amount', user?.sums[0]], ['locked-amount', user?.sums[1]], ['claimable-amount', user?.sums[2]], ['claimed-amount', user?.sums[3]]]) text(id, amount(value));
   text('my-weight', user ? weight(user.weight) : '—');
   text('next-unlock', user?.nextUnlock ? date(user.nextUnlock) : '—');
-  text('today-unlock', user?.participated ? date(snapshot.start + (snapshot.day + 31n) * 86400n) : '—');
+  text('today-unlock', user?.participated ? date(snapshot.start + (snapshot.day + 31n) * snapshot.period) : '—');
   text('referral-count', user ? user.children.toString() : '—');
   text('referral-bonus', user ? `+${user.weight > 100n ? user.weight - 100n : 0n}%` : '—');
   text('referrer-value', user ? same(user.referrer, ZeroAddress) ? '未绑定（可补绑一次）' : short(user.referrer) : '尚未读取账户');
   $('referrer-value').title = user && !same(user.referrer, ZeroAddress) ? user.referrer : '';
   const url = new URL('./', location.href); url.search = ''; url.hash = '';
+  if (client?.fast) url.searchParams.set('mining', client.deployment.mining);
   if (client?.account) url.searchParams.set('ref', client.account);
   $('referral-link').value = client?.account ? url.href : '';
   renderRows(); renderHistory(); renderControls();
@@ -126,7 +128,8 @@ function renderRows() {
   text('ledger-page', user ? `第 ${user.page + 1} / ${user.pageCount} 页 · 本页筛选 · 共 ${user.count} 日` : '每页 20 个参与日 · 本页筛选');
   for (const row of rows) {
     const state = rowState(row, snapshot), tr = document.createElement('tr');
-    const cells = [date(snapshot.start + row.day * 86400n).split(' ')[0], `${amount(row.reward)} 財`, date(row.unlock)];
+    const participatedAt = date(snapshot.start + row.day * snapshot.period);
+    const cells = [client.fast ? participatedAt : participatedAt.split(' ')[0], `${amount(row.reward)} 財`, date(row.unlock)];
     for (const value of cells) { const td = document.createElement('td'); td.textContent = value; tr.append(td); }
     tr.children[1].title = `${amount(row.reward, 18)} 財`;
     const td = document.createElement('td'), badge = document.createElement('span'); badge.className = `state-tag ${state}`;
@@ -145,7 +148,7 @@ function renderSnapshot() {
   text('stat-addresses', s.participants.toString()); text('stat-weight', weight(s.totalWeight)); text('stat-emission', amount(s.budget));
   text('emission-note', s.day === null ? '首年规则额度 · 尚未启动' : `第 ${s.day + 1n} 个自然日 · 无人参与不增发`);
   const halving = s.day === null ? 0 : Math.min(4, Math.floor(Number(s.day) / 365));
-  text('stat-halving', s.start === 0n ? '待安排' : halving === 4 ? '不再减半' : `${Math.ceil((Number(s.start) + (halving + 1) * 365 * 86400 - s.timestamp) / 86400)} 天后`);
+  text('stat-halving', s.start === 0n ? '待安排' : halving === 4 ? '不再减半' : `${Math.ceil((Number(s.start) + (halving + 1) * 365 * Number(s.period) - s.timestamp) / Number(s.period))} ${client.fast ? '周期后' : '天后'}`);
   text('total-supply', `${amount(s.supply)} 財`); text('pending-bnb', `${amount(s.pending, 9)} tBNB`);
   text('initial-lp', s.holderLP > 0n ? `${amount(s.holderLP)} LP 在初始钱包` : '初始钱包无 LP，需查链上流转');
   text('subsequent-lp', `${amount(s.lpLocked, 9)} LP 已送销毁地址`);
@@ -158,7 +161,7 @@ function renderSnapshot() {
 function renderCountdown() {
   if (!snapshot) return;
   if (snapshot.day === null) { text('countdown', snapshot.start ? `${date(snapshot.start)} 北京时间启动` : '尚未安排启动'); return; }
-  const seconds = Math.max(0, Number(snapshot.start + (snapshot.day + 1n) * 86400n) - snapshot.timestamp - Math.floor((Date.now() - snapshot.loadedAt) / 1000));
+  const seconds = Math.max(0, Number(snapshot.start + (snapshot.day + 1n) * snapshot.period) - snapshot.timestamp - Math.floor((Date.now() - snapshot.loadedAt) / 1000));
   text('countdown', `距北京时间日终 ${Math.floor(seconds / 3600)}时${Math.floor(seconds % 3600 / 60)}分${seconds % 60}秒`);
 }
 async function refresh() {
@@ -295,8 +298,11 @@ setInterval(() => { if (!document.hidden) void refresh(); }, 15000);
 setInterval(renderCountdown, 1000);
 text('year', new Date().getFullYear()); renderAccount();
 try {
-  const [bundle, deployment] = await Promise.all(['../bundle.json', './deployment.json'].map(async url => { const response = await fetch(url); if (!response.ok) throw new Error('测试网配置加载失败，请刷新。'); return response.json(); }));
+  const [bundle, manifest] = await Promise.all(['../bundle.json', './deployment.json'].map(async url => { const response = await fetch(url); if (!response.ok) throw new Error('测试网配置加载失败，请刷新。'); return response.json(); }));
+  const deployment = await resolveDeployment(bundle, manifest);
   client = new CaiClient(bundle, deployment);
   for (const [name, key] of [['挖矿合约', 'mining'], ['財代币', 'token'], ['流动性池', 'pair']]) $('contract-links').append(link(name, `${explorer}/address/${deployment[key]}`));
-  await refresh(); void recoverHistory();
+  await refresh();
+  if (client.fast && fresh) { try { localStorage.setItem('cai-fast-dapp-address-v1', deployment.mining); } catch {} }
+  void recoverHistory();
 } catch (error) { text('data-status', errorMessage(error)); $('data-status').parentElement.dataset.error = 'true'; }

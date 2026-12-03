@@ -4,6 +4,8 @@
 
 ## 已部署的测试网 DApp
 
+需要快速验证手机领取时，使用独立 [30 分钟加速测试入口](https://cai888-alt.github.io/cai-dapp/testnet/fast/)，操作和时间差异见 [加速测试说明](FAST_TEST.md)。这是新的合约和池，原测试网的奖励锁定不会被修改。
+
 手机钱包内置浏览器打开 [财神测试网 DApp](https://cai888-alt.github.io/cai-dapp/testnet/dapp/)，连接钱包并切换 BSC 测试网（97）。首页也有“进入测试网 DApp”入口。参与只用 0.001 tBNB 测试币，加链上 Gas；推荐关系须明确确认，允许不绑定。逐日领取与每笔最多 100 日的批量领取已接入。
 
 | 项目 | 地址 / 记录 |

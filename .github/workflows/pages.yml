@@ -35,6 +35,12 @@ jobs:
         run: pnpm test:dapp
       - name: Build the deployed testnet DApp
         run: pnpm build:testnet-dapp
+      - name: Compile the isolated accelerated test contract
+        run: pnpm contracts:compile-fast
+      - name: Check fast timing, claims and mainnet rejection
+        run: pnpm test:fast
+      - name: Build the accelerated testnet tools
+        run: pnpm build:fast
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

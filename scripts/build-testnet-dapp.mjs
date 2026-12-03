@@ -36,6 +36,7 @@ replace('<section class="steps-section"', '<section class="panel live-totals" ar
 replace('当前为前端预览，演示数据不代表真实资产或收益。正式参与款用于买币加池，不是可赎回本金；奖励数量和币价均不构成收益承诺。', '当前为 BSC 测试网，tBNB 与测试財没有实际金融价值。资格和奖励由链上合约执行；参与款用于买币加池。合约尚未完成独立安全审查。');
 fs.writeFileSync(path.join(directory, 'index.html'), html);
 let rules = fs.readFileSync('frontend/rules.html', 'utf8');
+rules = rules.replaceAll('./assets/', '../../assets/');
 rules = rules.replaceAll('href="./styles.css"', 'href="../../styles.css"').replaceAll('href="./readability.css"', 'href="../../readability.css"').replaceAll('href="./audio.css"', 'href="../../audio.css"').replaceAll('src="./audio-controls.js"', 'src="../../audio-controls.js"');
 rules = rules.replace('合约尚未部署 · 不启用真实收款', '已接入测试网合约 · 仅使用 tBNB').replace('前端预览', 'BSC 测试网');
 rules = rules.replace('当前网站仅供预览，尚无已部署合约或真实资金交互。', '本页已接入链 ID 97 的测试合约，全部参与及领取操作由手机钱包签名执行。');
