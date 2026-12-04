@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { UNIT, DAY_MS, DEMO_ADDRESS, DEMO_REFERRER, beijingDay, dayStart, unlockAt, dateLabel, formatUnits, shortAddress, createDemo, demoTotals, claimDemoRows, normalizeError } from './core.js';
 import { availableWallets, connectReadonly, validateAddress, checksumAddress } from './wallet.js';
 import { sound } from './audio-controls.js';
+import { setIncense } from './experience.js';
 
 const $ = id => document.getElementById(id);
 let demo = false;
@@ -82,8 +83,7 @@ function render() {
   $('participate-button').disabled=busy||(demo&&state.participated);
   text('participate-label',demo?(state.participated?'今日已上香':'演示上香 · 0.001 BNB'):'开启演示体验');
   text('participation-note',demo?(state.participated?'本地演示已记录。每天最多一份，重复付款不增加份额。':'本地演示，不扣 BNB。正式参与金额固定，Gas 另计。'):'演示不调用钱包，不扣 BNB，也不产生真实奖励。');
-  $('shrine').classList.toggle('lit',demo&&state.participated);
-  text('shrine-caption',demo&&state.participated?'今日香已燃 · 演示成功':'一日一份 · 步步生香');
+  renderIncense();
   text('account-caption',demo?'以下均为本地演示奖励':wallet?(wallet.chainId===56?'已连接 BNB Chain · 余额 '+formatUnits(wallet.balance??0n,5)+' BNB':'当前钱包不在 BNB Chain；预览不发起交易'):'连接钱包，查看你的链上身份');
   text('referral-count',demo&&state.participated?'2':'—');
   text('referral-bonus',demo?(state.participated?(state.referrer?'+15%':'+10%'):'未参与'):'—');
@@ -101,7 +101,12 @@ function render() {
   text('subsequent-lp',demo?'暂无真实链上记录':'—');
   renderLedger();updateClock();
 }
+function renderIncense() {
+  const burning=setIncense(demo ? state.litAt : 0,Date.now()/1000);
+  text('shrine-caption',burning?'清香已燃 · 静候財来':'一日一份 · 步步生香');
+}
 function updateClock() {
+  renderIncense();
   const now=Date.now();const day=beijingDay(now);
   if(demo&&state.day!==day){
     if(state.participated)state.rows.push({day:state.day,reward:demoTotals(state,now).todayReward,claimed:false});
@@ -128,7 +133,7 @@ async function participate() {
   if(!confirmed||!demo||busy||state.participated)return;
   busy=true;render();await new Promise(resolve=>setTimeout(resolve,550));
   if(field?.input.value.trim())state.referrer=checksumAddress(field.input.value.trim());
-  state.participated=true;busy=false;render();void sound.playEffect('incense');toast('演示上香成功，今日一份已记录。');
+  state.participated=true;state.litAt=Date.now()/1000;busy=false;render();void sound.playEffect('incense');toast('演示上香成功，今日一份已记录。');
 }
 async function bind() {
   if(!demo){toast('合约尚未部署。可开启演示，体验一次性绑定。');return;}if(state.referrer||busy)return;

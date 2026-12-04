@@ -18,7 +18,7 @@
     "test:bsc-fork": "node scripts/test-bsc-fork.mjs testnet",
     "test:testnet-browser": "node scripts/test-testnet-browser.mjs",
     "build:testnet-dapp": "node scripts/build-testnet-dapp.mjs",
-    "test:dapp": "node --test tests/dapp.test.mjs",
+    "test:dapp": "node --test tests/dapp.test.mjs tests/incense.test.mjs",
     "test:dapp-browser": "node scripts/test-dapp-browser.mjs",
     "test:experience": "node --test tests/locales.test.mjs && node scripts/test-experience-browser.mjs",
     "contracts:compile-fast": "node scripts/compile-fast-test.mjs",

@@ -1,5 +1,6 @@
 import { BrowserProvider, JsonRpcProvider, FetchRequest, Contract, Interface, getAddress, ZeroAddress, parseEther, keccak256 } from './vendor/ethers.min.js';
 import { requireTestnet, requireMatchingRuntime } from '../safety.js';
+import { findParticipationBlock } from './incense.js';
 
 const pairABI = ['function balanceOf(address) view returns(uint256)', 'function getReserves() view returns(uint112,uint112,uint32)', 'function token0() view returns(address)'];
 export const SHARE = parseEther('0.001');
@@ -25,6 +26,7 @@ export class CaiClient {
     });
     this.providerIndex = 0;
     this.iface = new Interface(bundle.contracts.CaiMining.abi);
+    this.incenseCache = new Map();
   }
   contracts(provider) {
     return {
@@ -57,7 +59,41 @@ export class CaiClient {
     }
     throw error;
   }
-  async load(page = 0) {
+  incenseKey(account) { return `cai:incense:block:97:${this.deployment.mining.toLowerCase()}:${account.toLowerCase()}`; }
+  rememberIncense(account, day, block) {
+    const entry = { day: day.toString(), number: block.number, hash: block.hash, timestamp: block.timestamp };
+    this.incenseCache.set(account.toLowerCase(), entry);
+    try { localStorage.setItem(this.incenseKey(account), JSON.stringify({ day: entry.day, number: entry.number })); } catch { /* Only a search hint; never trusted as proof. */ }
+  }
+  async incenseAt(provider, account, day, result) {
+    const version = this.version;
+    if (day === undefined || Number(result.start + (day + 1n) * result.period) + 86400 <= result.timestamp) return 0;
+    const cache = this.incenseCache.get(account.toLowerCase());
+    let block;
+    if (cache?.day === day.toString() && cache.number <= result.block) {
+      const current = await provider.getBlock(cache.number);
+      if (current?.hash === cache.hash) block = current;
+      else this.incenseCache.delete(account.toLowerCase());
+    }
+    if (!block) {
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(this.incenseKey(account)) || '{}'); } catch { saved = {}; }
+      const data = this.iface.encodeFunctionData('participated', [day, account]);
+      const participatedAt = async number => {
+        if (version !== this.version) throw new Error('Wallet session changed');
+        const response = await provider.send('eth_call', [{ to: this.deployment.mining, data }, `0x${number.toString(16)}`]);
+        // A block before contract creation has no code and returns empty bytes.
+        return response === '0x' ? false : this.iface.decodeFunctionResult('participated', response)[0];
+      };
+      const bound = this.deployment.deploymentBlock;
+      block = await findParticipationBlock({ latestBlock: result.block, lowerBound: Number.isSafeInteger(bound) && bound <= result.block ? bound : 0, hint: saved?.day === day.toString() ? saved.number : undefined, participatedAt, blockAt: number => provider.getBlock(number) });
+      const start = Number(result.start + day * result.period);
+      if (!block || block.timestamp < start || block.timestamp >= start + Number(result.period)) throw new Error('Participation timestamp mismatch');
+      this.rememberIncense(account, day, block);
+    }
+    return block.timestamp;
+  }
+  async load(page = 0, onAccount = () => {}) {
     const version = this.version, account = this.account;
     const snapshot = await this.withReader(async provider => {
       if (!this.verifiedProviders?.has(provider)) {
@@ -92,7 +128,14 @@ export class CaiClient {
       // At most 30 ended participation days can still be locked. Include today too.
       const recent = await mining.participationDays(account, Math.max(0, Number(count) - 31), 31, at);
       const nextUnlock = recent.map(d => Number(start + (d + 31n) * period)).filter(t => t > block.timestamp && t < Number(start + ((day ?? 0n) + 31n) * period)).sort((a, b) => a - b)[0] ?? null;
-      return { ...result, user: { count, referrer, whitelisted, balance, tokenBalance, participated, weight: userWeight, children: participated ? children : 0n, sums, rows, nextUnlock, page: currentPage, pageCount } };
+      const user = { count, referrer, whitelisted, balance, tokenBalance, participated, weight: userWeight, children: participated ? children : 0n, sums, rows, nextUnlock, page: currentPage, pageCount };
+      // Publish already-verified rewards/eligibility before a cold historical search.
+      // A missing timestamp is explicitly unknown, never treated as a new ignition.
+      if (version === this.version && same(account, this.account)) onAccount({ ...result, user: { ...user, litAt: 0, incenseKnown: false } });
+      let litAt = 0, incenseKnown = true;
+      try { litAt = await this.incenseAt(provider, account, recent.at(-1), result); }
+      catch { incenseKnown = false; } // Timing lookup must not hide rewards or invent a fresh burn window.
+      return { ...result, user: { ...user, litAt, incenseKnown } };
     });
     if (this.version !== version || !same(account, this.account) && account !== this.account) throw new Error('账户已变化，已丢弃旧账户数据。');
     return snapshot;
@@ -190,6 +233,13 @@ export class CaiClient {
     }
     if (receipt?.status !== 1) throw new Error('链上交易未成功。');
     const events = receipt.logs.filter(log => same(log.address, this.deployment.mining)).map(log => { try { return this.iface.parseLog(log); } catch { return null; } }).filter(Boolean);
+    const participation = events.find(event => event.name === 'Participation' && event.args.newShare && same(event.args.account, account));
+    if (participation) {
+      try {
+        const block = await provider.getBlock(receipt.blockNumber);
+        if (block?.hash === receipt.blockHash) this.rememberIncense(account, participation.args.day, block);
+      } catch { /* A confirmed transaction remains successful if this optional lookup fails. */ }
+    }
     return { receipt, events, account, version, sameSession: version === this.version && same(account, this.account) };
   }
   async receipt(hash) { return this.withReader(provider => provider.getTransactionReceipt(hash)); }

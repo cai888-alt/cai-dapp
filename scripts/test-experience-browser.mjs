@@ -70,11 +70,18 @@ try {
     if(language==='ko') {
       const claimed=await page.locator('#claimed-amount').textContent(), referrer=await page.locator('#referrer-value').textContent();
       await page.clock.fastForward(await page.evaluate(()=>new Date('2026-12-03T16:00:01Z').getTime()-Date.now()));
-      assert.equal(await page.locator('#shrine').evaluate(el=>el.classList.contains('lit')),false,'Beijing midnight expires incense even in LA timezone');
-      assert.equal(await page.locator('.smoke').first().evaluate(el=>getComputedStyle(el).display),'none');
+      assert.equal(await page.locator('#shrine').evaluate(el=>el.classList.contains('lit')),true,'Beijing midnight does not end the 24-hour incense window');
+      assert.equal(await page.locator('.smoke').first().evaluate(el=>getComputedStyle(el).display),'block');
       assert.equal(await page.locator('#claimed-amount').textContent(),claimed,'midnight must preserve claimed rewards');
       assert.equal(await page.locator('#referrer-value').textContent(),referrer,'midnight must preserve referrer');
       assert.equal(await page.locator('#participate-button').isDisabled(),false);
+      await page.locator('#participate-button').click();await page.locator('#dialog-confirm').click();
+      await page.waitForFunction(()=>document.querySelector('#participate-button').disabled && document.querySelector('#incense-status').textContent.includes('23:59'));
+      await page.clock.fastForward(await page.evaluate(()=>new Date('2026-12-04T15:10:00Z').getTime()-Date.now()));
+      assert.equal(await page.locator('#shrine').evaluate(el=>el.classList.contains('lit')),true,'second participation replaces the original expiry');
+      await page.clock.fastForward(3600000);
+      assert.equal(await page.locator('#shrine').evaluate(el=>el.classList.contains('lit')),false,'incense expires after the latest participation plus 24 hours');
+      assert.equal(await page.locator('.smoke').first().evaluate(el=>getComputedStyle(el).display),'none');
     }
     await page.locator('#demo-toggle').click();
   }
@@ -96,5 +103,5 @@ try {
   assert.deepEqual(errors,[]);
   if(missing.size)console.log('Missing translations:',JSON.stringify([...missing],null,2));
   assert.equal(missing.size,0,'all exercised copy is translated');
-  console.log('PASS five languages, 320–1440px layouts, dialogs preserve consent, claims, smoke states, Beijing midnight, fast clock, persistence and rules');
+  console.log('PASS five languages, 320–1440px layouts, dialogs preserve consent, claims, 24-hour incense renewal across midnight, mining clocks, persistence and rules');
 } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}

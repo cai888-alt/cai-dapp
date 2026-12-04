@@ -4,6 +4,7 @@ import { getAddress, isAddress, ZeroAddress } from './vendor/ethers.min.js';
 import { availableWallets } from '../../wallet.js';
 import { sound } from '../../audio-controls.js';
 import { periodRemaining, periodExpired } from '../../incense-clock.js';
+import { setIncense } from '../../experience.js';
 import { resolveDeployment } from './deployment.js';
 
 const $ = id => document.getElementById(id);
@@ -12,6 +13,7 @@ const explorer = 'https://testnet.bscscan.com';
 let client, snapshot, fresh = false, busy = false, refreshing = false, refreshAgain = false;
 let page = 0, tab = 'all', walletCleanup = [], toastTimer, submittedHash;
 let boundaryRequested;
+let incenseClock, incenseCaption;
 const incoming = new URL(location.href).searchParams.get('ref');
 const incomingReferrer = incoming && isAddress(incoming) && !same(incoming, ZeroAddress) ? getAddress(incoming) : '';
 const historyKey = 'cai:testnet:transactions:v1';
@@ -89,17 +91,28 @@ function snapshotExpired() {
   return periodExpired(snapshot) || Boolean(snapshot && snapshot.day !== null && boundaryRequested === `${snapshot.start}:${snapshot.day}`);
 }
 function writable() { return Boolean(client?.account && client.chainId === 97 && fresh && !busy && !snapshotExpired()); }
+function renderIncense() {
+  const user = snapshot?.account === client?.account ? snapshot?.user : null;
+  const now = Date.now();
+  if (snapshot) {
+    const observed = snapshot.timestamp + Math.max(0, now - snapshot.loadedAt) / 1000;
+    const continued = incenseClock ? incenseClock.seconds + Math.max(0, now - incenseClock.loadedAt) / 1000 : observed;
+    incenseClock = { seconds: Math.max(observed, continued), loadedAt: now };
+  }
+  const burning = setIncense(user?.litAt || 0, incenseClock?.seconds ?? 0, !client?.account || Boolean(user?.incenseKnown));
+  const caption = burning ? '清香已燃 · 静候財来' : '一日一份 · 步步生香';
+  if (incenseCaption !== caption) { text('shrine-caption', caption); incenseCaption = caption; }
+}
 function renderControls() {
   const user = snapshot?.account === client?.account ? snapshot?.user : null;
-  const expired = snapshotExpired(), burning = Boolean(user?.participated && !expired);
+  const expired = snapshotExpired();
   const allowed = writable(), permitted = snapshot && snapshot.phase > 0 && (snapshot.phase !== 1 || user?.whitelisted);
   $('connect-wallet').disabled = busy; text('wallet-label', client?.account ? short(client.account) : '连接钱包');
   $('switch-network').hidden = !client?.account || client.chainId === 97; $('switch-network').disabled = busy;
   $('participate-button').disabled = busy || Boolean(client?.account && (!allowed || !permitted || user?.participated));
-  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : burning ? '今日已上香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '上香 · 0.001 tBNB');
-  text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : burning ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
-  $('shrine').classList.toggle('lit', burning);
-  text('shrine-caption', burning ? '今日清香已燃 · 静候財来' : '一日一份 · 步步生香');
+  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : user?.participated ? '今日已上香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '上香 · 0.001 tBNB');
+  text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : user?.participated ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
+  renderIncense();
   $('claim-all').disabled = !allowed || !user || user.sums[2] === 0n;
   text('claim-helper', !client?.account ? '连接钱包后读取链上奖励' : '每笔最多领取 100 个参与日，剩余可继续领取。');
   $('bind-referrer').disabled = !allowed || !user || !same(user.referrer, ZeroAddress);
@@ -165,6 +178,7 @@ function renderSnapshot() {
   renderAccount(); renderCountdown();
 }
 function renderCountdown() {
+  renderIncense();
   if (!snapshot) return;
   if (snapshot.day === null) { text('countdown', snapshot.start ? `${date(snapshot.start)} 北京时间启动` : '尚未安排启动'); return; }
   const seconds = snapshotExpired() ? 0 : periodRemaining(snapshot);
@@ -181,7 +195,15 @@ async function refresh() {
   refreshing = true; const version = client.version;
   $('refresh-chain').disabled = true;
   try {
-    const result = await client.load(page); if (version !== client.version) return;
+    const result = await client.load(page, partial => {
+      if (version !== client.version) return;
+      // Keep a verified flame visible while refreshing the same account. A new
+      // account or first visit shows the explicit timestamp-verification state.
+      if (snapshot?.account === partial.account && snapshot?.user?.incenseKnown) {
+        partial.user.litAt = snapshot.user.litAt; partial.user.incenseKnown = true;
+      }
+      snapshot = partial; fresh = true; renderSnapshot();
+    }); if (version !== client.version) return;
     snapshot = result; fresh = true; page = result.user?.page ?? 0;
     text('data-status', `已核验 BSC 测试网 · 区块 ${result.block} · ${date(result.timestamp)} 北京时间`);
     $('data-status').parentElement.dataset.error = 'false'; renderSnapshot();

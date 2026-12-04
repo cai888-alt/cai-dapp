@@ -63,7 +63,7 @@ export function createDemo(now = Date.now()) {
   const today = beijingDay(now);
   const budget = dailyEmission(45);
   return {
-    day: today, participated: false, referrer: null, phase: 2,
+    day: today, participated: false, referrer: null, phase: 2, litAt: 0,
     rows: [
       { day: today - 33, reward: rewardFor(budget,100n,10000n), claimed: false },
       { day: today - 32, reward: rewardFor(budget,100n,10500n), claimed: false },

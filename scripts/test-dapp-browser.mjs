@@ -204,11 +204,37 @@ try {
     assert.equal(await page.locator('#participate-button').isDisabled(), true);
   }
   await page.selectOption('#language-select', 'zh-CN');
-  // Expire a confirmed lit state while RPC is unavailable. The clock must never
-  // grant a new on-chain share, relight from yesterday's snapshot or erase rewards.
-  await warp(start + 34 * 86400 - 2); await refresh();
+  // Visual burn time is independent of the mining day. Re-light at midday,
+  // recover it without a local hint, and renew before the old flame expires.
+  await warp(start + 34 * 86400 + 12 * 3600); await refresh();
+  assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
+  await page.locator('#participate-button').click(); await page.locator('#dialog-confirm').click();
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  const firstEvent = (await mining.queryFilter(mining.filters.Participation(otherAddress,34n))).find(event=>event.args.newShare);
+  const firstLit = (await provider.getBlock(firstEvent.blockNumber)).timestamp;
+  await warp(firstLit + 3600);
+  const sharesBeforeDuplicate=await mining.totalParticipations();
+  await (await mining.connect(other).participate(ZeroAddress,{value:parseEther('0.001'),gasLimit:1500000})).wait();
+  assert.equal(await mining.totalParticipations(),sharesBeforeDuplicate);
+  await refresh();assert((await page.locator('#incense-status').textContent()).includes('22:59'),'duplicate payment does not restart the burn timer');
+  await warp(start + 35 * 86400); await refresh();
+  assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), true,'midnight preserves incense');
+  assert.equal(await page.locator('#participate-button').isDisabled(),false,'the new mining day remains available while incense is lit');
+  await page.evaluate(()=>{for(const key of Object.keys(localStorage))if(key.startsWith('cai:incense:'))localStorage.removeItem(key);});
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#data-status').textContent.includes('已核验'));
+  await page.evaluate(account=>{window.ethereum.account=account;window.ethereum.chain='0x61';},otherAddress);
+  await page.locator('#connect-wallet').click();await page.waitForFunction(()=>document.querySelector('#shrine').classList.contains('lit'));
+  assert((await page.locator('#incense-status').textContent()).includes('12:'),'cold reload recovers original block time, not a new 24 hours');
+  await warp(start + 35 * 86400 + 3600); await refresh();
+  await page.locator('#participate-button').click();await page.locator('#dialog-confirm').click();
+  await page.waitForFunction(()=>document.querySelector('#participate-label').textContent==='今日已上香');
+  const secondEvent=(await mining.queryFilter(mining.filters.Participation(otherAddress,35n))).find(event=>event.args.newShare);
+  const secondLit=(await provider.getBlock(secondEvent.blockNumber)).timestamp;
+  await warp(firstLit+86400+1);await refresh();
+  assert.equal(await page.locator('#shrine').evaluate(el=>el.classList.contains('lit')),true,'a new eligible participation replaces the previous expiry');
+  await warp(secondLit+86400-4);await refresh();
   const savedRewards = await page.locator('#claimed-amount').textContent();
-  outage = true;
+  outage = true;await refresh();
   await page.waitForFunction(() => !document.querySelector('#shrine').classList.contains('lit'));
   assert.equal(await page.locator('.smoke').first().evaluate(el => getComputedStyle(el).display), 'none');
   assert.equal(await page.locator('.incense-stick i').evaluate(el => getComputedStyle(el).boxShadow), 'none');
@@ -216,11 +242,10 @@ try {
   assert.equal(await page.locator('#claimed-amount').textContent(), savedRewards);
   outage = false; await refresh();
   assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false, 'rereading the old block must not relight expired incense');
-  assert.equal(await page.locator('#participate-button').isDisabled(), true);
-  await warp(start + 34 * 86400); await refresh();
+  await warp(secondLit+86400); await refresh();
   assert.equal(await page.locator('#participate-button').isDisabled(), false);
   assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
-  check('五语切换保留链上账户；零点遇 RPC 中断仍熄香，新资格须链上核验，历史奖励保留');
+  check('五语切换保留账户；香火跨零点保留、有效参与重新计时24小时、重复付款不续时、无缓存刷新恢复链上时间、到期断网仍熄灭');
   assert.deepEqual(pageErrors, []);
   const result = { checks, simulatedTransactions: transactions.length, publicTransactionsSent: 0, pageErrors };
   fs.writeFileSync('artifacts/bsc/dapp-browser-results.json', JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));
