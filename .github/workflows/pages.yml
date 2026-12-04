@@ -22,7 +22,7 @@ jobs:
       - name: Check preview assets and no-write boundary
         run: node scripts/check.mjs
       - name: Check calculation and interaction logic
-        run: node --test tests/core.test.mjs
+        run: node --test tests/core.test.mjs tests/locales.test.mjs
       - name: Build static preview
         run: node scripts/build.mjs
       - name: Compile the testnet deployment bundle

@@ -192,6 +192,35 @@ try {
   await page.reload(); await page.locator('#connect-wallet').click(); await page.locator('#switch-network').click();
   await page.waitForFunction(() => document.querySelector('#stat-addresses').textContent === '1'); assert.equal(await page.locator('#total-participations').textContent(), '6');
   check('RPC 失败标记旧数据并禁止交易；刷新不丢链上记录，切回主网不能付款');
+  await page.evaluate(account => { window.ethereum.account = account; window.ethereum.emit('accountsChanged', [account]); }, otherAddress);
+  await page.locator('#connect-wallet').click();
+  await page.waitForFunction(() => document.querySelector('#claimed-amount').textContent === '23,437.5');
+  // Switching language must preserve the live wallet and independently verified share.
+  for (const language of ['zh-TW', 'en', 'ja', 'ko']) {
+    await page.selectOption('#language-select', language);
+    await page.waitForFunction(lang => document.documentElement.lang === lang, language);
+    assert.equal(await page.locator('#wallet-label').textContent(), `${otherAddress.slice(0,6)}…${otherAddress.slice(-4)}`);
+    assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), true);
+    assert.equal(await page.locator('#participate-button').isDisabled(), true);
+  }
+  await page.selectOption('#language-select', 'zh-CN');
+  // Expire a confirmed lit state while RPC is unavailable. The clock must never
+  // grant a new on-chain share, relight from yesterday's snapshot or erase rewards.
+  await warp(start + 34 * 86400 - 2); await refresh();
+  const savedRewards = await page.locator('#claimed-amount').textContent();
+  outage = true;
+  await page.waitForFunction(() => !document.querySelector('#shrine').classList.contains('lit'));
+  assert.equal(await page.locator('.smoke').first().evaluate(el => getComputedStyle(el).display), 'none');
+  assert.equal(await page.locator('.incense-stick i').evaluate(el => getComputedStyle(el).boxShadow), 'none');
+  assert.equal(await page.locator('#participate-button').isDisabled(), true);
+  assert.equal(await page.locator('#claimed-amount').textContent(), savedRewards);
+  outage = false; await refresh();
+  assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false, 'rereading the old block must not relight expired incense');
+  assert.equal(await page.locator('#participate-button').isDisabled(), true);
+  await warp(start + 34 * 86400); await refresh();
+  assert.equal(await page.locator('#participate-button').isDisabled(), false);
+  assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
+  check('五语切换保留链上账户；零点遇 RPC 中断仍熄香，新资格须链上核验，历史奖励保留');
   assert.deepEqual(pageErrors, []);
   const result = { checks, simulatedTransactions: transactions.length, publicTransactionsSent: 0, pageErrors };
   fs.writeFileSync('artifacts/bsc/dapp-browser-results.json', JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));

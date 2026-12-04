@@ -103,7 +103,10 @@ function render() {
 }
 function updateClock() {
   const now=Date.now();const day=beijingDay(now);
-  if(demo&&state.day!==day){state=createDemo(now);render();return;}
+  if(demo&&state.day!==day){
+    if(state.participated)state.rows.push({day:state.day,reward:demoTotals(state,now).todayReward,claimed:false});
+    state.day=day;state.participated=false;render();return;
+  }
   const seconds=Math.floor((dayStart(day+1)-now)/1000);
   const h=String(Math.floor(seconds/3600)).padStart(2,'0');const m=String(Math.floor(seconds%3600/60)).padStart(2,'0');const s=String(seconds%60).padStart(2,'0');
   text('countdown',`距离北京时间日终 ${h}:${m}:${s}`);
@@ -164,5 +167,6 @@ document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener(
 $('action-dialog').addEventListener('click',event=>{if(event.target===$('action-dialog')){const r=$('action-dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('action-dialog').close('cancel');}});
 text('year',String(new Date().getFullYear()));
 render();setInterval(updateClock,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock();});
 if(incoming&&!incomingReferrer)toast('链接中的推荐地址无效，未绑定任何推荐人。');
 if(CONFIG.mode!=='preview'||CONFIG.transactionsEnabled)throw new Error('此构建仅支持无收款预览，请勿通过修改配置启用真实交易。');

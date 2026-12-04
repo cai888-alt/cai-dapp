@@ -3,6 +3,7 @@ import { amount, short, date, weight, rowState } from './format.js';
 import { getAddress, isAddress, ZeroAddress } from './vendor/ethers.min.js';
 import { availableWallets } from '../../wallet.js';
 import { sound } from '../../audio-controls.js';
+import { periodRemaining, periodExpired } from '../../incense-clock.js';
 import { resolveDeployment } from './deployment.js';
 
 const $ = id => document.getElementById(id);
@@ -10,6 +11,7 @@ const text = (id, value) => { $(id).textContent = value; };
 const explorer = 'https://testnet.bscscan.com';
 let client, snapshot, fresh = false, busy = false, refreshing = false, refreshAgain = false;
 let page = 0, tab = 'all', walletCleanup = [], toastTimer, submittedHash;
+let boundaryRequested;
 const incoming = new URL(location.href).searchParams.get('ref');
 const incomingReferrer = incoming && isAddress(incoming) && !same(incoming, ZeroAddress) ? getAddress(incoming) : '';
 const historyKey = 'cai:testnet:transactions:v1';
@@ -83,17 +85,21 @@ function referrerFields(required) {
   }
   return { container, check, address: () => input.value.trim() ? getAddress(input.value.trim()) : ZeroAddress };
 }
-function writable() { return Boolean(client?.account && client.chainId === 97 && fresh && !busy); }
+function snapshotExpired() {
+  return periodExpired(snapshot) || Boolean(snapshot && snapshot.day !== null && boundaryRequested === `${snapshot.start}:${snapshot.day}`);
+}
+function writable() { return Boolean(client?.account && client.chainId === 97 && fresh && !busy && !snapshotExpired()); }
 function renderControls() {
   const user = snapshot?.account === client?.account ? snapshot?.user : null;
+  const expired = snapshotExpired(), burning = Boolean(user?.participated && !expired);
   const allowed = writable(), permitted = snapshot && snapshot.phase > 0 && (snapshot.phase !== 1 || user?.whitelisted);
   $('connect-wallet').disabled = busy; text('wallet-label', client?.account ? short(client.account) : '连接钱包');
   $('switch-network').hidden = !client?.account || client.chainId === 97; $('switch-network').disabled = busy;
   $('participate-button').disabled = busy || Boolean(client?.account && (!allowed || !permitted || user?.participated));
-  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh ? '等待链上数据' : user?.participated ? '今日已上香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '上香 · 0.001 tBNB');
-  text('participation-note', user?.participated ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
-  $('shrine').classList.toggle('lit', Boolean(user?.participated));
-  text('shrine-caption', user?.participated ? '今日清香已燃 · 静候財来' : '一日一份 · 步步生香');
+  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : burning ? '今日已上香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '上香 · 0.001 tBNB');
+  text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : burning ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
+  $('shrine').classList.toggle('lit', burning);
+  text('shrine-caption', burning ? '今日清香已燃 · 静候財来' : '一日一份 · 步步生香');
   $('claim-all').disabled = !allowed || !user || user.sums[2] === 0n;
   text('claim-helper', !client?.account ? '连接钱包后读取链上奖励' : '每笔最多领取 100 个参与日，剩余可继续领取。');
   $('bind-referrer').disabled = !allowed || !user || !same(user.referrer, ZeroAddress);
@@ -161,8 +167,13 @@ function renderSnapshot() {
 function renderCountdown() {
   if (!snapshot) return;
   if (snapshot.day === null) { text('countdown', snapshot.start ? `${date(snapshot.start)} 北京时间启动` : '尚未安排启动'); return; }
-  const seconds = Math.max(0, Number(snapshot.start + (snapshot.day + 1n) * snapshot.period) - snapshot.timestamp - Math.floor((Date.now() - snapshot.loadedAt) / 1000));
+  const seconds = snapshotExpired() ? 0 : periodRemaining(snapshot);
   text('countdown', `距北京时间日终 ${Math.floor(seconds / 3600)}时${Math.floor(seconds % 3600 / 60)}分${seconds % 60}秒`);
+  if (seconds === 0) {
+    renderControls();
+    const key = `${snapshot.start}:${snapshot.day}`;
+    if (boundaryRequested !== key) { boundaryRequested = key; void refresh(); }
+  }
 }
 async function refresh() {
   if (!client) return;
@@ -293,7 +304,7 @@ document.querySelectorAll('[data-tab]').forEach(button => button.addEventListene
   tab = button.dataset.tab;
   document.querySelectorAll('[data-tab]').forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); }); renderRows(); renderControls();
 }));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderCountdown(); void refresh(); } });
 setInterval(() => { if (!document.hidden) void refresh(); }, 15000);
 setInterval(renderCountdown, 1000);
 text('year', new Date().getFullYear()); renderAccount();

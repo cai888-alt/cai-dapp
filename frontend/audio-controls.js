@@ -1,3 +1,4 @@
+import './experience.js';
 import { sound } from './audio.js';
 export { sound };
 const header=document.querySelector('.site-header');
