@@ -24,7 +24,10 @@
     "contracts:compile-fast": "node scripts/compile-fast-test.mjs",
     "test:fast": "node --test tests/fast-test.test.mjs",
     "build:fast": "node scripts/build-fast-test.mjs",
-    "test:fast-browser": "node scripts/test-testnet-browser.mjs --fast"
+    "test:fast-browser": "node scripts/test-testnet-browser.mjs --fast",
+    "build:mainnet": "node scripts/build-mainnet.mjs",
+    "test:mainnet": "node --test tests/mainnet-safety.test.mjs",
+    "test:mainnet-browser": "node scripts/test-mainnet-browser.mjs"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "5.6.1",

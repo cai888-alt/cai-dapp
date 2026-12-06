@@ -1,0 +1,2 @@
+@import url('./base.css');
+.notice{padding:14px 16px;border:1px solid var(--edge);border-radius:10px;overflow-wrap:anywhere;background:#38221a}.rule{font-family:inherit;font-size:1rem}details{border-top:1px solid var(--edge);padding-top:14px;margin-top:20px}summary{cursor:pointer;color:var(--gold);min-height:44px}#deploy{border-color:#f5d28c;background:#f5d28c}#deployment-links p{margin:14px 0}.tag{font-size:.875rem}#pending-note[hidden]{display:none}

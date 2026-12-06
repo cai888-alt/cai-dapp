@@ -1,0 +1,53 @@
+{
+  "profile": "mainnet-deployment-only",
+  "chainId": 56,
+  "manager": "0x099a540C506690FfE570E9844741747B6B03D331",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "creationCodeHash": "0x0887e07c62df30f91e3e756ebbf737a5b8bab98579667b509846657a929b87c6",
+  "deploymentDataHash": "0xb9db0a0dc9aeb6731176a019f537910cf1485ea8a53d1ab90a6e457c5e50d80e",
+  "compilerInputSha256": "a3da38848134ec2c6d0950c4701a10e8eb2a5e93f382478772c9d8a3858ad192",
+  "sourceCommit": "ea7e5e666d4324a8bce6413aca5b4b7aea9b67c4",
+  "parameters": {
+    "daySeconds": 86400,
+    "lockDaysAfterDayEnd": 30,
+    "initialSupply": "2000000",
+    "dailyRewards": [
+      "10000",
+      "5000",
+      "2500",
+      "1250",
+      "625"
+    ],
+    "halvingIntervalDays": 365,
+    "sharePriceBNB": "0.001",
+    "maxSharesPerAddressPerDay": 1,
+    "startAt": null,
+    "initialPoolBNB": "1",
+    "initialPoolCAI": "1000000",
+    "initialLPInitiallyHeldByManager": true
+  },
+  "dependencies": [
+    {
+      "address": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+      "codeHash": "0x69aef35de7236f9ae83edadff736f01ea40edd8919b2e73d87dea5d3255b8c3e",
+      "codeBytes": 21936
+    },
+    {
+      "address": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73",
+      "codeHash": "0x9e8d17faaee69b053be6ac65b2b2c317741d770cb5fbdd9512536d17e9e076ca",
+      "codeBytes": 19084
+    },
+    {
+      "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "codeHash": "0xb7d84205eaaf83ce7b3940c6beaad6d22790255e34a9a2b486aa8cdfff118fe6",
+      "codeBytes": 3124
+    }
+  ],
+  "verifiedAtBlock": 137808886,
+  "mainnetForkTests": {
+    "block": 137808886,
+    "passed": 10,
+    "failed": 0
+  },
+  "independentAuditCompleted": false
+}

@@ -41,6 +41,10 @@ jobs:
         run: pnpm test:fast
       - name: Build the accelerated testnet tools
         run: pnpm build:fast
+      - name: Check fixed mainnet deployment guards
+        run: pnpm test:mainnet
+      - name: Build the separate mainnet contract deployment tool
+        run: pnpm build:mainnet
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

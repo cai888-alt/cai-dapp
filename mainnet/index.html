@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>財 · 主网合约部署</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a class="brand" href="../">財</a><span class="tag">BSC 主网 · 56</span><a href="../">返回前端预览</a></header>
+  <main>
+    <section class="intro"><p class="eyebrow">项目方部署工具</p><h1>部署財正式合约</h1><p>请在手机钱包的「浏览器 / DApp」中打开。本页使用真实 BNB 支付部署 Gas，由指定管理钱包签名。</p><p class="note">部署完成后保持准备阶段。建池、安排挖矿和开盘需要后续单独操作。本页没有公众参与、兑换或收款功能。</p></section>
+    <div id="status" role="status" aria-live="polite">正在加载正式版…</div>
+    <section class="card"><h2>连接管理钱包</h2>
+      <div class="metrics"><div><span>当前账户</span><strong id="account">尚未连接</strong></div><div><span>当前网络</span><strong id="network">—</strong></div><div><span>主网 BNB 余额</span><strong id="balance">—</strong></div></div>
+      <div class="actions"><button id="connect" disabled>连接手机钱包</button><button id="switch" class="secondary" disabled>切换 BSC 主网</button><button id="refresh" class="secondary" disabled>刷新状态</button></div>
+      <p id="wallet-help" class="note">普通手机浏览器没有钱包连接时，请复制本页网址到钱包内置浏览器。无需提供私钥或助记词。</p>
+    </section>
+    <section class="card"><h2>正式版部署信息</h2><dl>
+      <dt>管理 / 运营储备 / 初始 LP 持有钱包</dt><dd id="manager">—</dd>
+      <dt>PancakeSwap V2 主网路由</dt><dd id="router">—</dd>
+      <dt>发行与减半</dt><dd class="rule">初始 200 万財；日额度 10,000 → 5,000 → 2,500 → 1,250 → 625。每 365 天减半，四次后固定。</dd>
+      <dt>挖矿与领取</dt><dd class="rule">北京时间一天一期，每地址每天最多一份；参与日结束后锁定 30 天，领取时铸造。</dd>
+      <dt>部署后的初始状态</dt><dd class="rule">未建池、未设置启动时间、未开盘。100 万財进入运营储备钱包，另外 100 万留待建池。</dd>
+    </dl><p class="note">运营储备不锁仓。初始 LP 建池后由指定钱包持有，需日后另行永久锁定。合约不可升级，尚未完成独立安全审计。</p>
+      <details><summary>查看代码版本与验证文件</summary><dl><dt>正式版代码哈希</dt><dd id="build">—</dd><dt>编译器</dt><dd id="compiler">—</dd></dl><p><a href="compiler-input.json" download>下载源码验证文件</a> · <a href="release.json" download>下载版本配置</a></p><p class="note">下载源码文件不等于已经完成区块浏览器源码验证或安全审计。</p></details>
+    </section>
+    <section class="card"><h2>检查费用并部署</h2>
+      <p>这一步的转账金额为 <strong>0 BNB</strong>，只支付 Gas。初始化池所需的 1 BNB 是后续独立交易。</p>
+      <div class="metrics"><div><span>当前估算部署费</span><strong id="fee">尚未检查</strong></div><div><span>含 25% Gas 数量余量的预算</span><strong id="budget">—</strong></div></div>
+      <p id="funding" class="note">先连接钱包并检查费用。余额不足也可核对部署参数，不会发起交易。</p>
+      <div class="actions"><button id="preflight" class="secondary" disabled>检查部署费用</button><button id="deploy" disabled>部署正式合约 · 仅付 Gas</button></div>
+      <p class="note">费用检查不会弹出交易签名。部署前会重新检查网络、账户、版本及余额，实际费用以钱包和链上回执为准。</p>
+      <p id="pending-note" class="notice" hidden></p>
+    </section>
+    <section class="card"><h2>恢复已有部署</h2><p>签名后关闭页面或换手机时，从钱包交易记录复制部署交易哈希，恢复同一份合约。无需再次部署。</p>
+      <label for="deployment-hash">主网部署交易哈希</label><div class="input-row"><input id="deployment-hash" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…"><button id="recover" class="secondary" disabled>核验交易并恢复</button></div>
+      <div id="deployment-links"></div><p id="chain-state" class="note">尚未接入主网合约。</p>
+      <button id="export" class="secondary" disabled>下载部署记录</button><p class="note">部署记录含合约地址、交易哈希和版本，不含私钥。请下载保存。</p>
+    </section>
+    <section class="card"><h2>操作记录</h2><ol id="log"><li>本页尚未提交交易。</li></ol></section>
+  </main><footer>財 · 主网部署工具 · 交易由你的钱包签名</footer>
+  <script type="module" src="app.js"></script>
+</body></html>
