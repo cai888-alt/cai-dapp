@@ -95,7 +95,7 @@ try {
   await page.waitForFunction(()=>{const sound=window.audioProbe;return [...sound.effects].some(source=>source.buffer===sound.buffers.get('incense'));});
   const incenseDuration=await page.evaluate(()=>window.audioProbe.buffers.get('incense').duration);
   assert(incenseDuration>1&&incenseDuration<4);
-  assert(Math.abs(incenseDuration-fortuneDuration)>.5, 'two distinct voice clips');
+  assert(await page.evaluate(()=>{const a=window.audioProbe.buffers.get('incense').getChannelData(0),b=window.audioProbe.buffers.get('fortune').getChannelData(0);return a.length!==b.length||a.some((sample,index)=>sample!==b[index]);}), 'two distinct voice clips');
   assert((await page.locator('#audio-status').textContent()).includes('来财来财'));
   await page.locator('#effects-toggle').click();
   assert(await page.evaluate(async()=>{const{sound}=await import('./audio.js');return !sound.effectsEnabled&&sound.effects.size===0;}));

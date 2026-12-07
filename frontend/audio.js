@@ -1,7 +1,7 @@
 const urls={
   music:new URL('./assets/audio/incense-garden.wav',import.meta.url),
-  incense:new URL('./assets/audio/laicai-bright-v1.wav',import.meta.url),
-  fortune:new URL('./assets/audio/gongxi-gentle-v1.wav',import.meta.url)
+  incense:new URL('./assets/audio/laicai-user-v1.wav',import.meta.url),
+  fortune:new URL('./assets/audio/gongxi-user-v1.wav',import.meta.url)
 };
 
 class SoundEngine extends EventTarget {
