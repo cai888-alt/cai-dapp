@@ -349,7 +349,13 @@ test('real V2 swap/add locks LP, respects batch cap and retains pairing change',
 });
 
 test('oracle warm-up/staleness defers processing; subsequent deposit and public retry recover', async () => {
+  // Initialize the pool shortly before mining starts so the first payment is
+  // always inside the cold observation window, regardless of the CI clock.
+  const coldStart = Math.floor(((await now()) + 28800) / DAY + 2) * DAY - 28800;
+  await jump(coldStart - 120);
   await startMining();
+  assert.equal(start, coldStart);
+  assert.ok(BigInt(await now()) - await oracle.lastObservationAt() < await oracle.MIN_WINDOW());
   await pay(1, PAY, ZeroAddress, true);
   assert.equal(await mining.pendingBNB(), PAY);
   assert.equal(await pair.balanceOf(SINK), 0n);
