@@ -101,7 +101,7 @@ async function contractTransaction(method, args, label, options = {}) {
   const receipt = await sendTransaction(request, label, options);
   const logs = receipt.logs.map(item => { try { return mining.interface.parseLog(item); } catch { return null; } });
   if (logs.some(item => item?.name === 'ProcessingDeferred')) {
-    log('资金处理暂缓，保留待处理余额；成功的挖矿资格不受影响。');
+    log('资金处理暂缓，保留待处理余额；成功的招财资格不受影响。');
     status(`${label}成功。买币加池暂缓，稍后可重试。`);
   }
   await refresh(false);
@@ -161,7 +161,7 @@ async function refresh(showStatus = true) {
     mining.phase(), mining.startAt(), mining.poolInitialized(), mining.pendingBNB(), mining.liquidityBNB(), token.totalSupply(), mining.participationCount(account), mining.miningWhitelist(account), mining.referrer(account),
   ]);
   state = { phase, startAt, initialized, participationCount: count, whitelisted, referrer, participated: false };
-  $('phase').textContent = ['准备中', '白名单挖矿', '大众挖矿 · 未开盘', '已开放交易'][Number(phase)];
+  $('phase').textContent = ['准备中', '白名单招财', '大众招财 · 未开盘', '已开放交易'][Number(phase)];
   $('pending').textContent = `${money(pending)} / ${money(pairing)} tBNB`;
   $('supply').textContent = `${money(supply)} 財`;
   if (startAt && block.timestamp >= Number(startAt)) {
@@ -169,9 +169,9 @@ async function refresh(showStatus = true) {
     state.participated = await mining.participated(day, account);
     $('participants').textContent = (await mining.participants(day)).toString();
     $('participation-state').textContent = `当前第 ${day} 天；${state.participated ? '你今天已有一份资格' : '你今天尚未取得资格'}。推荐人：${referrer === ZeroAddress ? '未绑定' : referrer}`;
-  } else { $('participants').textContent = '尚未启动'; $('participation-state').textContent = '尚未到挖矿启动时间。'; }
+  } else { $('participants').textContent = '尚未启动'; $('participation-state').textContent = '尚未到招财启动时间。'; }
   const date = value => new Date(Number(value) * 1000).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
-  $('schedule-state').textContent = startAt ? `白名单挖矿启动：${date(startAt)}（北京时间）。` : '尚未安排启动日期。';
+  $('schedule-state').textContent = startAt ? `白名单招财启动：${date(startAt)}（北京时间）。` : '尚未安排启动日期。';
   if (!startAt && !$('start-time').value) $('start-time').value = new Date((nextBeijingMidnight(block.timestamp) + 28800) * 1000).toISOString().slice(0, 16);
   const pair = new Contract(await mining.pair(), ['function balanceOf(address) view returns(uint256)'], provider);
   const heldLP = await pair.balanceOf(bundle.manager), lockedLP = await pair.balanceOf(await mining.LP_SINK());
@@ -243,17 +243,17 @@ const handlers = {
   initialize: () => contractTransaction('initializePool', [], '初始化测试池', { ownerOnly: true, value: parseEther('1') }),
   schedule: async () => {
     await session(true); const block = await provider.getBlock('latest');
-    return contractTransaction('scheduleMining', [parseStart($('start-time').value, block.timestamp)], '安排白名单挖矿启动', { ownerOnly: true });
+    return contractTransaction('scheduleMining', [parseStart($('start-time').value, block.timestamp)], '安排白名单招财启动', { ownerOnly: true });
   },
-  'add-miners': () => contractTransaction('setMiningWhitelist', [list('mining-list'), true], '添加挖矿白名单', { ownerOnly: true }),
-  'remove-miners': () => contractTransaction('setMiningWhitelist', [list('mining-list'), false], '移除挖矿白名单', { ownerOnly: true }),
+  'add-miners': () => contractTransaction('setMiningWhitelist', [list('mining-list'), true], '添加招财白名单', { ownerOnly: true }),
+  'remove-miners': () => contractTransaction('setMiningWhitelist', [list('mining-list'), false], '移除招财白名单', { ownerOnly: true }),
   'add-buyers': () => contractTransaction('setEarlyBuyers', [list('buyer-list'), true], '添加提前买入白名单', { ownerOnly: true }),
   'remove-buyers': () => contractTransaction('setEarlyBuyers', [list('buyer-list'), false], '移除提前买入白名单', { ownerOnly: true }),
-  'public-mining': () => contractTransaction('openPublicMining', [], '开放大众挖矿', { ownerOnly: true }),
+  'public-mining': () => contractTransaction('openPublicMining', [], '开放大众招财', { ownerOnly: true }),
   'open-trading': () => contractTransaction('openTrading', [], '开放测试币交易', { ownerOnly: true }),
   participate: async () => {
     await session(); const existing = await mining.referrer(account);
-    return contractTransaction('participate', [existing === ZeroAddress ? sponsor() : ZeroAddress], '参与当天挖矿', { value: parseEther('0.001'), minimumGas: 1_500_000n });
+    return contractTransaction('participate', [existing === ZeroAddress ? sponsor() : ZeroAddress], '参与当天招财', { value: parseEther('0.001'), minimumGas: 1_500_000n });
   },
   bind: () => { const target = sponsor(); if (target === ZeroAddress) throw new Error('请填写并确认推荐人。'); return contractTransaction('bindReferrer', [target], '绑定推荐人'); },
   process: () => contractTransaction('processLiquidity', [], '处理待加池资金', { minimumGas: 1_100_000n }),

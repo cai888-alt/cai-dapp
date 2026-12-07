@@ -197,8 +197,8 @@ export class CaiClient {
     let value = 0n;
     if (method === 'participate') {
       const phase = Number(await mining.phase());
-      if (phase === 0) throw new Error('挖矿尚未启动，请等到链上启动时间。');
-      if (phase === 1 && !await mining.miningWhitelist(account)) throw new Error('当前为白名单挖矿阶段，你的地址尚未获得资格。');
+      if (phase === 0) throw new Error('招财尚未启动，请等到链上启动时间。');
+      if (phase === 1 && !await mining.miningWhitelist(account)) throw new Error('当前为白名单招财阶段，你的地址尚未获得资格。');
       if (await mining.participated(await mining.currentDay(), account)) throw new Error('你今天已有一份资格，无需再次付款。');
       const bound = await mining.referrer(account);
       if (bound !== ZeroAddress && args[0] !== ZeroAddress) throw new Error('你已绑定推荐人，请刷新后重试。');

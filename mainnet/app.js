@@ -112,10 +112,10 @@ async function validate(address) {
     if (await mining.rewardBudget(d) !== value * 10n ** 18n) throw new Error('正式版减半参数不匹配。');
   }
   await session(false, version);
-  $('chain-state').textContent = `当前阶段：${['准备中', '白名单挖矿', '大众挖矿 · 未开盘', '已开放交易'][Number(phase)]}；${initialized ? '已建池' : '尚未建池'}；${startAt ? '已设置挖矿启动时间' : '未设置挖矿启动时间'}；已铸造 ${formatEther(supply)} 財。`;
+  $('chain-state').textContent = `当前阶段：${['准备中', '白名单招财', '大众招财 · 未开盘', '已开放交易'][Number(phase)]}；${initialized ? '已建池' : '尚未建池'}；${startAt ? '已设置招财启动时间' : '未设置招财启动时间'}；已铸造 ${formatEther(supply)} 財。`;
   const addresses = { mining: getAddress(address), token: tokenAddress, oracle: oracleAddress, pair };
   $('deployment-links').replaceChildren();
-  const labels = { mining: '挖矿合约', token: '財代币', oracle: '价格参考', pair: 'PancakeSwap V2 池' };
+  const labels = { mining: '招财合约', token: '財代币', oracle: '价格参考', pair: 'PancakeSwap V2 池' };
   for (const [key, value] of Object.entries(addresses)) { const p = document.createElement('p'); p.append(link(`${labels[key]}：${value}`, value)); $('deployment-links').append(p); }
   return addresses;
 }
@@ -140,7 +140,7 @@ async function recover(hash = $('deployment-hash').value.trim()) {
     buildId: bundle.buildId, ...addresses, deploymentHash: hash, deploymentBlock: receipt.blockNumber, deploymentNonce: tx.nonce,
     gasUsed: receipt.gasUsed.toString(), verifiedAt: new Date().toISOString(), independentAuditCompleted: false };
   saveAfterSubmission(); checked = undefined; $('deployment-hash').value = hash;
-  log('正式合约部署和参数核验通过', hash); status('主网部署已确认并核验。请下载部署记录；建池、启动挖矿和开盘是后续独立操作。');
+  log('正式合约部署和参数核验通过', hash); status('主网部署已确认并核验。请下载部署记录；建池、启动招财和开盘是后续独立操作。');
 }
 async function deploy() {
   const result = await preflight();

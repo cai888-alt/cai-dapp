@@ -18,7 +18,7 @@ export const feedback = `
 可切换其他分类查看演示记录。|可切換其他分類查看演示記錄。|Choose another category for demo records.|別の分類でデモ履歴をご覧ください。|다른 분류에서 데모 내역을 확인하세요.
 已完成|已完成|Done|完了|완료
 退出演示|退出演示|Exit demo|デモ終了|데모 종료
-大众挖矿期 · 演示|大眾挖礦期 · 演示|Public mining · Demo|一般採掘 · デモ|공개 채굴 · 데모
+大众招财期 · 演示|大眾招財期 · 演示|Public mining · Demo|一般採掘 · デモ|공개 채굴 · 데모
 {0} 天|{0} 天|{0} days|{0}日|{0}일
 演示第一年 · 每日分配上限|演示第一年 · 每日分配上限|Demo year 1 · Daily allocation cap|デモ1年目 · 毎日の分配上限|데모 1년 차 · 일일 분배 상한
 本地演示 · 不铸造实际代币|本機演示 · 不鑄造實際代幣|Local demo · No real tokens minted|端末内デモ · 実際の発行なし|기기 내 데모 · 실제 토큰 발행 없음
@@ -102,7 +102,7 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 更新价格参考|更新價格參考|Update price reference|参照価格を更新|기준 가격 갱신
 处理待加池款|處理待加池款|Process liquidity funds|流動性資金を処理|유동성 자금 처리
 处理加池款|處理加池款|Process liquidity|流動性を処理|유동성 처리
-独立处理需要测试网 Gas；处理暂缓不取消已成功的挖矿资格。|獨立處理需要測試網 Gas；處理暫緩不取消已成功的挖礦資格。|Manual processing costs testnet Gas. Deferral does not cancel recorded mining eligibility.|個別処理にはテストネットGasが必要です。保留になっても記録済みの資格は失効しません。|별도 처리에는 테스트넷 Gas가 필요합니다. 보류되어도 기록된 채굴 자격은 유지됩니다.
+独立处理需要测试网 Gas；处理暂缓不取消已成功的招财资格。|獨立處理需要測試網 Gas；處理暫緩不取消已成功的招財資格。|Manual processing costs testnet Gas. Deferral does not cancel recorded mining eligibility.|個別処理にはテストネットGasが必要です。保留になっても記録済みの資格は失効しません。|별도 처리에는 테스트넷 Gas가 필요합니다. 보류되어도 기록된 채굴 자격은 유지됩니다.
 全网累计统计|全網累計統計|Network totals|ネットワーク累計|네트워크 누적 통계
 测试网累计数据|測試網累計數據|Testnet totals|テストネット累計|테스트넷 누적 데이터
 累计参与地址|累計參與地址|Total unique addresses|累計参加アドレス|누적 참여 주소
@@ -135,12 +135,12 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 请切换 BSC 测试网|請切換 BSC 測試網|Switch to BSC testnet|BSCテストネットへ切替|BSC 테스트넷으로 전환하세요
 等待链上数据|等待鏈上數據|Waiting for chain data|チェーン情報を待機中|체인 데이터 대기 중
 今日已点香|今日已點香|Incense offered today|本日は点香済み|오늘 점향 완료
-等待挖矿启动|等待挖礦啟動|Waiting for mining to start|マイニング開始待ち|채굴 시작 대기
-当前仅限挖矿白名单|目前僅限挖礦白名單|Mining whitelist only|採掘ホワイトリスト限定|채굴 화이트리스트만 가능
+等待招财启动|等待招財啟動|Waiting for mining to start|マイニング開始待ち|채굴 시작 대기
+当前仅限招财白名单|目前僅限招財白名單|Mining whitelist only|採掘ホワイトリスト限定|채굴 화이트리스트만 가능
 点香招财 · 0.001 tBNB|點香招財 · 0.001 tBNB|Light incense · 0.001 tBNB|点香招福 · 0.001 tBNB|향 피우기 · 0.001 tBNB
 新的一天已开始，正在核验链上资格；历史奖励继续保留。|新的一天已開始，正在核驗鏈上資格；歷史獎勵繼續保留。|A new day has started. Checking on-chain eligibility; past rewards remain.|新しい日が始まりました。資格を確認中です。過去の報酬は保持されます。|새 날이 시작되었습니다. 온체인 자격 확인 중이며 이전 보상은 유지됩니다.
 今日一份资格已在链上记录；无需重复付款。|今日一份資格已在鏈上記錄；無需重複付款。|Today's share is recorded on-chain. Do not pay again.|本日の資格は記録済みです。再入金は不要です。|오늘 지분이 온체인에 기록되었습니다. 다시 결제할 필요가 없습니다.
-仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。|僅挖參與當天，日終後鎖定 30 天。固定 0.001 tBNB，Gas 另計。|Mines only today, then locks for 30 days after day-end. Fixed 0.001 tBNB, plus Gas.|参加当日のみ採掘し、日末から30 日ロック。0.001 tBNB固定、Gas別途。|당일만 채굴하며 일 마감 후 30일 잠금됩니다. 0.001 tBNB 고정, Gas 별도.
+招财仅计参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。|招財僅計參與當天，日終後鎖定 30 天。固定 0.001 tBNB，Gas 另計。|Mines only today, then locks for 30 days after day-end. Fixed 0.001 tBNB, plus Gas.|参加当日のみ採掘し、日末から30 日ロック。0.001 tBNB固定、Gas別途。|당일만 채굴하며 일 마감 후 30일 잠금됩니다. 0.001 tBNB 고정, Gas 별도.
 今日清香已燃 · 静候財来|今日清香已燃 · 靜候財來|Today's incense is lit · Await your 財|本日点香済み · 財を待つ|오늘 향이 켜졌습니다 · 財를 기다려요
 每笔最多领取 100 个参与日，剩余可继续领取。|每筆最多領取 100 個參與日，剩餘可繼續領取。|Up to 100 participation days per claim. Claim remaining rewards afterward.|1回最大100参加日。残りは続けて受け取れます。|거래당 최대 100개 참여일 수령 가능하며 나머지는 계속 수령할 수 있습니다.
 {0} · 读取中|{0} · 讀取中|{0} · Loading|{0} · 読込中|{0} · 로딩 중
@@ -151,8 +151,8 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 今日预计|今日預計|Today's estimate|本日の予想|오늘 예상
 领取|領取|Claim|受取|수령
 准备中|準備中|Preparing|準備中|준비 중
-白名单挖矿|白名單挖礦|Whitelist mining|ホワイトリスト採掘|화이트리스트 채굴
-大众挖矿 · 尚未交易|大眾挖礦 · 尚未交易|Public mining · Trading not open|一般採掘 · 売買未開始|공개 채굴 · 거래 미개시
+白名单招财|白名單招財|Whitelist mining|ホワイトリスト採掘|화이트리스트 채굴
+大众招财 · 尚未交易|大眾招財 · 尚未交易|Public mining · Trading not open|一般採掘 · 売買未開始|공개 채굴 · 거래 미개시
 已开放交易|已開放交易|Trading open|売買開始済み|거래 개시됨
 第 {0} 个自然日 · 无人参与不增发|第 {0} 個自然日 · 無人參與不增發|Calendar day {0} · No participants, no emissions|自然日{0} · 参加なしなら発行なし|자연일 {0}일차 · 참여 없으면 미발행
 待安排|待安排|Not scheduled|未設定|미설정
@@ -186,8 +186,8 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 {0}交易已确认。|{0}交易已確認。|{0} transaction confirmed.|{0}の取引を確認しました。|{0} 거래가 확인되었습니다.
 {0} 的交易已确认，请重新连接对应钱包查看。|{0} 的交易已確認，請重新連接對應錢包查看。|Transaction for {0} confirmed. Reconnect that wallet to view it.|{0}の取引を確認。該当ウォレットで再接続してください。|{0}의 거래가 확인되었습니다. 해당 지갑을 다시 연결하세요.
 交易已提交，当前确认未完成：{0}。请核对交易记录后再操作。|交易已提交，目前確認未完成：{0}。請核對交易記錄後再操作。|Submitted, but confirmation is incomplete: {0}. Check the transaction before retrying.|送信済み、確認未完了：{0}。再操作前に履歴を確認してください。|제출되었지만 확인 미완료: {0}. 다시 시도하기 전에 거래 내역을 확인하세요.
-点香招财 · 当日挖矿|點香招財 · 當日挖礦|Offer incense for today's mining|お香で当日の採掘に参加|향을 피워 당일 채굴 참여
-向已核验测试网挖矿合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。|向已核驗測試網挖礦合約轉入 0.001 tBNB，Gas 另計。每地址每天最多一份。|Send 0.001 tBNB to the verified testnet mining contract, plus Gas. One share per address per day.|確認済みテスト採掘コントラクトへ0.001 tBNBを送ります。Gas別途、各アドレス1日1回まで。|검증된 테스트넷 채굴 컨트랙트에 0.001 tBNB를 전송합니다. Gas 별도, 주소당 하루 한 번.
+点香招财 · 当日招财|點香招財 · 當日招財|Offer incense for today's mining|お香で当日の採掘に参加|향을 피워 당일 채굴 참여
+向已核验测试网招财合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。|向已核驗測試網招財合約轉入 0.001 tBNB，Gas 另計。每地址每天最多一份。|Send 0.001 tBNB to the verified testnet mining contract, plus Gas. One share per address per day.|確認済みテスト採掘コントラクトへ0.001 tBNBを送ります。Gas別途、各アドレス1日1回まで。|검증된 테스트넷 채굴 컨트랙트에 0.001 tBNB를 전송합니다. Gas 별도, 주소당 하루 한 번.
 当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。|當日獎勵隨有效權重變化，日終確定，再鎖定 30 天。參與款用於買幣加池，不是可贖回本金。|Daily rewards depend on effective weight, finalize at day-end and lock for 30 days. Funds buy tokens and add liquidity; they are not redeemable principal.|当日の報酬はウェイトに応じて変わり、日末に確定後30 日ロック。資金は購入・流動性追加に使われ、返還可能な元本ではありません。|당일 보상은 가중치에 따라 변하며 일 마감 확정 후 30일 잠금됩니다. 참여금은 매수와 유동성 추가용이며 상환 가능한 원금이 아닙니다.
 确认，打开钱包|確認，開啟錢包|Confirm & open wallet|確認してウォレットを開く|확인 후 지갑 열기
 绑定一次性推荐关系|綁定一次性推薦關係|Bind a permanent referrer|変更不可の紹介者登録|변경 불가 추천인 등록
@@ -205,7 +205,7 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 推荐链接已复制。|推薦連結已複製。|Referral link copied.|紹介リンクをコピーしました。|추천 링크를 복사했습니다.
 请长按或手动复制推荐链接。|請長按或手動複製推薦連結。|Long-press or copy the link manually.|長押しまたは手動でリンクをコピーしてください。|길게 누르거나 직접 링크를 복사하세요.
 测试网配置加载失败，请刷新。|測試網設定載入失敗，請重新整理。|Testnet configuration failed to load. Refresh.|テスト設定の読込に失敗。再読込してください。|테스트넷 설정 로딩 실패. 새로고침하세요.
-挖矿合约|挖礦合約|Mining contract|採掘コントラクト|채굴 컨트랙트
+招财合约|招財合約|Mining contract|採掘コントラクト|채굴 컨트랙트
 財代币|財代幣|財 token|財トークン|財 토큰
 流动性池|流動性池|Liquidity pool|流動性プール|유동성 풀
 你取消了钱包确认，未完成本次操作。|你取消了錢包確認，未完成本次操作。|Wallet confirmation cancelled. Action not completed.|ウォレット確認がキャンセルされ、操作は未完了です。|지갑 확인이 취소되어 작업이 완료되지 않았습니다.
@@ -235,8 +235,8 @@ PancakeSwap 代码核验失败。|PancakeSwap 程式碼核驗失敗。|PancakeSw
 请先连接手机钱包。|請先連接手機錢包。|Connect your mobile wallet first.|先にモバイルウォレットを接続してください。|먼저 모바일 지갑을 연결하세요.
 钱包账户已变化，请重新连接。|錢包帳戶已變化，請重新連接。|Wallet account changed. Reconnect.|アカウントが変わりました。再接続してください。|지갑 계정 변경. 다시 연결하세요.
 钱包账户已变化。|錢包帳戶已變化。|Wallet account changed.|ウォレットアカウントが変わりました。|지갑 계정이 변경되었습니다.
-挖矿尚未启动，请等到链上启动时间。|挖礦尚未啟動，請等到鏈上啟動時間。|Mining has not started. Wait for the on-chain start time.|採掘開始前です。チェーン上の開始日時をお待ちください。|채굴 시작 전입니다. 온체인 시작 시간을 기다리세요.
-当前为白名单挖矿阶段，你的地址尚未获得资格。|目前為白名單挖礦階段，你的地址尚未獲得資格。|Whitelist mining is active. Your address is not eligible.|ホワイトリスト採掘中です。このアドレスに資格はありません。|화이트리스트 채굴 중이며 해당 주소는 자격이 없습니다.
+招财尚未启动，请等到链上启动时间。|招財尚未啟動，請等到鏈上啟動時間。|Mining has not started. Wait for the on-chain start time.|採掘開始前です。チェーン上の開始日時をお待ちください。|채굴 시작 전입니다. 온체인 시작 시간을 기다리세요.
+当前为白名单招财阶段，你的地址尚未获得资格。|目前為白名單招財階段，你的地址尚未獲得資格。|Whitelist mining is active. Your address is not eligible.|ホワイトリスト採掘中です。このアドレスに資格はありません。|화이트리스트 채굴 중이며 해당 주소는 자격이 없습니다.
 你今天已有一份资格，无需再次付款。|你今天已有一份資格，無需再次付款。|You already have today's share. No further payment needed.|本日の資格は取得済み。再入金は不要です。|오늘 지분이 이미 있습니다. 추가 결제 불필요.
 你已绑定推荐人，请刷新后重试。|你已綁定推薦人，請重新整理後重試。|Referrer already bound. Refresh and retry.|紹介者登録済み。更新後に再試行してください。|추천인 등록됨. 새로고침 후 재시도하세요.
 推荐人已绑定，不能修改。|推薦人已綁定，不能修改。|Referrer already bound and cannot be changed.|紹介者は登録済みで変更不可です。|추천인이 이미 등록되어 변경할 수 없습니다.

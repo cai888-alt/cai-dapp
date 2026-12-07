@@ -102,7 +102,7 @@ export const messages = `
 第 3 年|第 3 年|Year 3|3年目|3년 차
 第 4 年|第 4 年|Year 4|4年目|4년 차
 第 5 年起|第 5 年起|Year 5 onward|5年目以降|5년 차부터
-从白名单挖矿启动起计时。无人参与日不增发、不滚存；第四次减半后每天 625 財。|從白名單挖礦啟動起計時。無人參與日不增發、不滾存；第四次減半後每天 625 財。|Starts with whitelist mining. Empty days emit nothing and carry nothing forward. After four halvings: 625 財 per day.|ホワイトリスト開始から計算。参加のない日は発行・繰越なし。4回目の半減後は毎日625財。|화이트리스트 채굴 시작부터 계산합니다. 참여 없는 날은 발행·이월하지 않으며 4회 반감 후 매일 625財입니다.
+从白名单招财启动起计时。无人参与日不增发、不滚存；第四次减半后每天 625 財。|從白名單招財啟動起計時。無人參與日不增發、不滾存；第四次減半後每天 625 財。|Starts with whitelist mining. Empty days emit nothing and carry nothing forward. After four halvings: 625 財 per day.|ホワイトリスト開始から計算。参加のない日は発行・繰越なし。4回目の半減後は毎日625財。|화이트리스트 채굴 시작부터 계산합니다. 참여 없는 날은 발행·이월하지 않으며 4회 반감 후 매일 625財입니다.
 资金与供应|資金與供應|Funds & supply|資金と供給量|자금과 공급량
 初始发行量（规则）|初始發行量（規則）|Initial supply (rules)|初期発行量（ルール）|초기 발행량(규칙)
 链上已铸造总量|鏈上已鑄造總量|Total minted on-chain|オンチェーン発行済み総量|온체인 총 발행량

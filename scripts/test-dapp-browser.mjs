@@ -90,7 +90,7 @@ try {
   await page.locator('#connect-wallet').click();
   await page.waitForFunction(() => !document.querySelector('#switch-network').hidden);
   assert.equal(await page.locator('#participate-button').isDisabled(), true); assert.equal(transactions.length, 0);
-  await page.locator('#switch-network').click(); await page.waitForFunction(() => document.querySelector('#participate-label').textContent.includes('等待挖矿启动'));
+  await page.locator('#switch-network').click(); await page.waitForFunction(() => document.querySelector('#participate-label').textContent.includes('等待招财启动'));
   check('预启动与错误网络禁用付款，切换链 97 后读取链上启动时间');
   await warp(start);
   const refresh = async () => { await page.locator('#refresh-chain').click(); await page.waitForFunction(() => !document.querySelector('#refresh-chain').disabled); };
@@ -117,7 +117,7 @@ try {
   await page.evaluate(account => { window.ethereum.account = account; window.ethereum.emit('accountsChanged', [account]); }, otherAddress);
   await page.waitForFunction(() => document.querySelector('#wallet-label').textContent === '连接钱包');
   assert.equal(await page.locator('#estimated-amount').textContent(), '—'); assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
-  await page.locator('#connect-wallet').click(); await page.waitForFunction(() => document.querySelector('#participate-label').textContent.includes('仅限挖矿白名单'));
+  await page.locator('#connect-wallet').click(); await page.waitForFunction(() => document.querySelector('#participate-label').textContent.includes('仅限招财白名单'));
   await (await mining.setMiningWhitelist([otherAddress], true)).wait(); await refresh();
   await page.locator('#participate-button').click(); await page.locator('#referrer-input').fill(''); await page.locator('#dialog-confirm').click();
   await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');

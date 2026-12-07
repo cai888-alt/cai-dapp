@@ -110,8 +110,8 @@ function renderControls() {
   $('connect-wallet').disabled = busy; text('wallet-label', client?.account ? short(client.account) : '连接钱包');
   $('switch-network').hidden = !client?.account || client.chainId === 97; $('switch-network').disabled = busy;
   $('participate-button').disabled = busy || Boolean(client?.account && (!allowed || !permitted || user?.participated));
-  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : user?.participated ? '今日已点香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '点香招财 · 0.001 tBNB');
-  text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : user?.participated ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
+  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : user?.participated ? '今日已点香' : !permitted ? snapshot?.phase === 0 ? '等待招财启动' : '当前仅限招财白名单' : '点香招财 · 0.001 tBNB');
+  text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : user?.participated ? '今日一份资格已在链上记录；无需重复付款。' : '招财仅计参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
   renderIncense();
   $('claim-all').disabled = !allowed || !user || user.sums[2] === 0n;
   text('claim-helper', !client?.account ? '连接钱包后读取链上奖励' : '每笔最多领取 100 个参与日，剩余可继续领取。');
@@ -163,7 +163,7 @@ function renderRows() {
 }
 function renderSnapshot() {
   const s = snapshot;
-  text('phase-label', ['准备中', '白名单挖矿', '大众挖矿 · 尚未交易', '已开放交易'][s.phase]);
+  text('phase-label', ['准备中', '白名单招财', '大众招财 · 尚未交易', '已开放交易'][s.phase]);
   text('stat-addresses', s.participants.toString()); text('stat-weight', weight(s.totalWeight)); text('stat-emission', amount(s.budget));
   text('emission-note', s.day === null ? '首年规则额度 · 尚未启动' : `第 ${s.day + 1n} 个自然日 · 无人参与不增发`);
   const halving = s.day === null ? 0 : Math.min(4, Math.floor(Number(s.day) / 365));
@@ -284,7 +284,7 @@ async function participate() {
   if (!writable()) return;
   const version = client.version;
   const fields = same(snapshot.user.referrer, ZeroAddress) ? referrerFields(false) : null;
-  const yes = await dialog({ title: '点香招财 · 当日挖矿', paragraphs: ['向已核验测试网挖矿合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。', '当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。'], extra: fields?.container, confirm: '确认，打开钱包', check: fields?.check });
+  const yes = await dialog({ title: '点香招财 · 当日招财', paragraphs: ['向已核验测试网招财合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。', '当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。'], extra: fields?.container, confirm: '确认，打开钱包', check: fields?.check });
   if (yes && version === client.version) await perform('participate', [fields?.address() ?? ZeroAddress]);
 }
 async function bind() {
@@ -334,7 +334,7 @@ try {
   const [bundle, manifest] = await Promise.all(['../bundle.json', './deployment.json'].map(async url => { const response = await fetch(url); if (!response.ok) throw new Error('测试网配置加载失败，请刷新。'); return response.json(); }));
   const deployment = await resolveDeployment(bundle, manifest);
   client = new CaiClient(bundle, deployment);
-  for (const [name, key] of [['挖矿合约', 'mining'], ['財代币', 'token'], ['流动性池', 'pair']]) $('contract-links').append(link(name, `${explorer}/address/${deployment[key]}`));
+  for (const [name, key] of [['招财合约', 'mining'], ['財代币', 'token'], ['流动性池', 'pair']]) $('contract-links').append(link(name, `${explorer}/address/${deployment[key]}`));
   await refresh();
   if (client.fast && fresh) { try { localStorage.setItem('cai-fast-dapp-address-v1', deployment.mining); } catch {} }
   void recoverHistory();

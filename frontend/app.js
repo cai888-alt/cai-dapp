@@ -65,7 +65,7 @@ function render() {
   text('demo-toggle',demo?'退出演示':'体验演示');
   $('demo-toggle').disabled=busy;
   text('wallet-label',wallet?shortAddress(wallet.account):'连接钱包');
-  text('phase-label',demo?'大众挖矿期 · 演示':'等待合约部署');
+  text('phase-label',demo?'大众招财期 · 演示':'等待合约部署');
   text('stat-addresses',demo?totals.activeAddresses.toLocaleString('en-US'):'—');
   text('stat-weight',demo?(totals.totalWeight/100).toFixed(2):'—');
   text('stat-halving',demo?'320 天':'待启动');

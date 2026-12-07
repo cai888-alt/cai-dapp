@@ -111,7 +111,7 @@ try {
   if (fast) { assert.equal(await mining.FAST_TEST(), true); assert.ok((await page.locator('#fast-dapp-link').getAttribute('href')).endsWith('?mining=' + miningAddress)); }
   await rpc('evm_setNextBlockTimestamp', [start]); await rpc('evm_mine');
   await page.waitForFunction(() => !document.querySelector('#observe').disabled);
-  await page.locator('#refresh').click(); await page.waitForFunction(() => document.querySelector('#phase').textContent === '白名单挖矿');
+  await page.locator('#refresh').click(); await page.waitForFunction(() => document.querySelector('#phase').textContent === '白名单招财');
   await page.locator('#observe').click(); await page.waitForFunction(() => !document.querySelector('#observe').disabled);
   const latest = await rpc('eth_getBlockByNumber', ['latest', false]);
   await rpc('evm_setNextBlockTimestamp', [Number(latest.timestamp) + 1801]); await rpc('evm_mine');
@@ -119,8 +119,8 @@ try {
   await page.locator('#participate').click(); await until(() => mining.participated(participationDay, MANAGER), 'daily qualification');
   await page.waitForFunction(() => document.querySelector('#participation-state').textContent.includes('已有一份资格'));
   assert.ok(await mining.totalLPLocked() > 0n); assert.equal(await mining.totalParticipations(), 1n);
-  checks.push('初始化池、挖矿白名单、北京时间启动、固定 0.001 参与与加池成功');
-  await page.locator('#public-mining').click(); await page.waitForFunction(() => document.querySelector('#phase').textContent.includes('大众挖矿'));
+  checks.push('初始化池、招财白名单、北京时间启动、固定 0.001 参与与加池成功');
+  await page.locator('#public-mining').click(); await page.waitForFunction(() => document.querySelector('#phase').textContent.includes('大众招财'));
   await page.locator('#open-trading').click(); await page.waitForFunction(() => document.querySelector('#phase').textContent === '已开放交易');
   await rpc('evm_setNextBlockTimestamp', [start + (participationDay + 31) * period]); await rpc('evm_mine');
   await page.locator('#refresh').click(); await page.waitForFunction(() => !document.querySelector('#claim').disabled);
