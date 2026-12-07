@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#160b0d">
-  <meta name="description" content="財 DApp 前端预览。上香参与、查看奖励与推荐关系。当前不启用真实收款或链上交易。">
+  <meta name="description" content="財 DApp 前端预览。点香招财、查看奖励与推荐关系。当前不启用真实收款或链上交易。">
   <title>財 · 一炷清香，静候財来</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -17,7 +17,7 @@
   <div class="preview-banner"><span class="banner-symbol">◇</span><strong>前端预览</strong><span>主网尚未部署 · 不启用真实收款</span><button id="demo-toggle" type="button">体验演示</button><a href="https://cai888-alt.github.io/cai-dapp/testnet/dapp/">进入测试网 DApp →</a></div>
   <header class="site-header">
     <a class="brand" href="./" aria-label="財 首页"><span class="brand-seal">財</span><span class="brand-text">財<span>CAI · ON CHAIN</span></span></a>
-    <nav class="desktop-nav" aria-label="主要导航"><a href="#ritual">上香挖矿</a><a href="#rewards">我的財库</a><a href="#referrals">推荐有礼</a><a href="#network">链上数据</a></nav>
+    <nav class="desktop-nav" aria-label="主要导航"><a href="#ritual">点香招财</a><a href="#rewards">我的財库</a><a href="#referrals">推荐有礼</a><a href="#network">链上数据</a></nav>
     <div class="header-actions"><button class="button button-outline" id="sound-toggle" type="button" aria-label="播放音乐，一炷清香" aria-pressed="false">播放音乐</button><button class="button button-wallet" id="connect-wallet" type="button"><span class="wallet-icon" aria-hidden="true"></span><span id="wallet-label">连接钱包</span></button></div>
   </header>
   <main id="main">
@@ -65,7 +65,7 @@
 
     <section class="section" id="network" aria-labelledby="network-heading"><div class="section-heading"><div><p class="eyebrow">ON-CHAIN OVERVIEW</p><h2 id="network-heading">规则清楚，数据可查</h2></div><span class="section-caption">真实统计以链上记录为准</span></div><div class="network-grid"><article class="panel emission-panel"><div class="panel-top"><h3>每日产出计划</h3><span class="pill">四次减半</span></div><div class="emission-chart" aria-label="第一年每天10000財，第二年5000，第三年2500，第四年1250，第五年起625"><div><b>10,000</b><i style="--bar-height:100%"></i><span>第 1 年</span></div><div><b>5,000</b><i style="--bar-height:50%"></i><span>第 2 年</span></div><div><b>2,500</b><i style="--bar-height:25%"></i><span>第 3 年</span></div><div><b>1,250</b><i style="--bar-height:12.5%"></i><span>第 4 年</span></div><div><b>625</b><i style="--bar-height:6.25%"></i><span>第 5 年起</span></div></div><p class="field-note">从白名单挖矿启动起计时。无人参与日不增发、不滚存；第四次减半后每天 625 財。</p></article><article class="panel chain-panel"><h3>资金与供应</h3><dl><div><dt>初始发行量（规则）</dt><dd>2,000,000 財</dd></div><div><dt>链上已铸造总量</dt><dd id="total-supply">未部署</dd></div><div><dt>待处理 BNB</dt><dd id="pending-bnb">—</dd></div><div><dt>初始 LP 状态</dt><dd id="initial-lp">尚未建池</dd></div><div><dt>后续 LP 锁定记录</dt><dd id="subsequent-lp">—</dd></div><div><dt>代币买卖税</dt><dd>0% <small>Gas 与 DEX 费用另计</small></dd></div></dl><a href="./rules.html#funds" class="text-link">查看资金规则 <span aria-hidden="true"></span></a></article></div></section>
 
-    <section class="steps-section" aria-label="参与步骤"><div><span class="step-icon">◈</span><h3>连接钱包</h3><p>使用支持 BNB Chain 的钱包</p></div><span class="step-line"></span><div><span class="step-icon">♨</span><h3>上香参与</h3><p>每地址每日最多一份</p></div><span class="step-line"></span><div><span class="step-icon">◷</span><h3>静候解锁</h3><p>当日结束后锁定 30 天</p></div><span class="step-line"></span><div><span class="step-icon">財</span><h3>领取財</h3><p>分次领取或批量领取</p></div></section>
+    <section class="steps-section" aria-label="参与步骤"><div><span class="step-icon">◈</span><h3>连接钱包</h3><p>使用支持 BNB Chain 的钱包</p></div><span class="step-line"></span><div><span class="step-icon">♨</span><h3>点香招财</h3><p>每地址每日最多一份</p></div><span class="step-line"></span><div><span class="step-icon">◷</span><h3>静候解锁</h3><p>当日结束后锁定 30 天</p></div><span class="step-line"></span><div><span class="step-icon">財</span><h3>领取財</h3><p>分次领取或批量领取</p></div></section>
   </main>
   <footer class="site-footer"><a class="brand" href="./"><span class="brand-seal">財</span><span>把规则写在链上</span></a><div><a href="./rules.html">参与规则</a><span>BNB Smart Chain</span><span>© <span id="year">2026</span> 財</span></div><p>当前为前端预览，演示数据不代表真实资产或收益。正式参与款用于买币加池，不是可赎回本金；奖励数量和币价均不构成收益承诺。</p></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

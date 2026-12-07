@@ -108,7 +108,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#transaction-status').textContent.includes('请在手机钱包确认'));
   assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
   release(); holdWallet = null;
-  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');
   assert.equal(BigInt(transactions.at(-1).value), parseEther('0.001')); assert.equal(await mining.referrer(MANAGER), otherAddress);
   assert.equal(await mining.totalParticipations(), 1n); assert.equal(await page.locator('#estimated-amount').textContent(), '10,000');
   assert.deepEqual(await page.evaluate(() => window.effects), ['incense']); assert.equal(await page.locator('#participate-button').isDisabled(), true);
@@ -120,7 +120,7 @@ try {
   await page.locator('#connect-wallet').click(); await page.waitForFunction(() => document.querySelector('#participate-label').textContent.includes('仅限挖矿白名单'));
   await (await mining.setMiningWhitelist([otherAddress], true)).wait(); await refresh();
   await page.locator('#participate-button').click(); await page.locator('#referrer-input').fill(''); await page.locator('#dialog-confirm').click();
-  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');
   assert.equal(await mining.referrer(otherAddress), ZeroAddress); assert.equal(await page.locator('#estimated-amount').textContent(), '5,000');
   assert.equal(await page.locator('#my-weight').textContent(), '1.05'); assert.equal(await page.locator('#stat-weight').textContent(), '2.10');
   check('账户切换清除旧奖励；白名单门禁生效，无推荐可参与，双向 5% 权重来自链上');
@@ -145,10 +145,10 @@ try {
   await warp(start + 86400); await refresh();
   assert.equal(await page.locator('#locked-amount').textContent(), '3,437.5'); assert.equal(await page.locator('#estimated-amount').textContent(), '0');
   await page.locator('#participate-button').click(); await page.locator('#dialog-confirm').click();
-  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');
   await warp(start + 2 * 86400); await refresh();
   await page.locator('#participate-button').click(); await page.locator('#dialog-confirm').click();
-  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');
   await warp(start + 31 * 86400 - 1); await refresh(); assert.equal(await page.locator('#claim-all').isDisabled(), true);
   await warp(start + 31 * 86400); await refresh(); assert.equal(await page.locator('#claimable-amount').textContent(), '3,437.5');
   await page.locator('[data-claim-day="0"]').click(); await page.locator('#dialog-confirm').click();
@@ -209,7 +209,7 @@ try {
   await warp(start + 34 * 86400 + 12 * 3600); await refresh();
   assert.equal(await page.locator('#shrine').evaluate(el => el.classList.contains('lit')), false);
   await page.locator('#participate-button').click(); await page.locator('#dialog-confirm').click();
-  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已上香');
+  await page.waitForFunction(() => document.querySelector('#participate-label').textContent === '今日已点香');
   const firstEvent = (await mining.queryFilter(mining.filters.Participation(otherAddress,34n))).find(event=>event.args.newShare);
   const firstLit = (await provider.getBlock(firstEvent.blockNumber)).timestamp;
   await warp(firstLit + 3600);
@@ -227,7 +227,7 @@ try {
   assert((await page.locator('#incense-status').textContent()).includes('12:'),'cold reload recovers original block time, not a new 24 hours');
   await warp(start + 35 * 86400 + 3600); await refresh();
   await page.locator('#participate-button').click();await page.locator('#dialog-confirm').click();
-  await page.waitForFunction(()=>document.querySelector('#participate-label').textContent==='今日已上香');
+  await page.waitForFunction(()=>document.querySelector('#participate-label').textContent==='今日已点香');
   const secondEvent=(await mining.queryFilter(mining.filters.Participation(otherAddress,35n))).find(event=>event.args.newShare);
   const secondLit=(await provider.getBlock(secondEvent.blockNumber)).timestamp;
   await warp(firstLit+86400+1);await refresh();

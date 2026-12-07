@@ -6,6 +6,7 @@
 .audio-record{display:grid;place-items:center;font-size:22px;width:38px;height:38px;border:1px solid #bc8c4f66;border-radius:50%;color:#dab172;background:#50302555}
 .playing .audio-record{box-shadow:0 0 16px #dca75e33}
 .audio-actions{display:flex;gap:8px;flex-wrap:wrap}
+.audio-actions #test-incense,.audio-actions #test-sound{flex-basis:auto}
 .audio-actions .button{min-height:40px;padding:8px 12px;font-size:14px}
 .audio-actions .button[aria-pressed=true]{border-color:#c89b60;color:#ffe0a2}
 .volume-control{font-size:14px;display:flex;align-items:center;gap:8px;color:#c9ae95;white-space:nowrap}
@@ -17,3 +18,4 @@
 @media(max-width:900px){.audio-panel{margin-left:28px;margin-right:28px}.header-actions{gap:10px}.site-header{gap:12px}.desktop-nav{gap:12px}}
 @media(max-width:680px){.audio-panel{margin:0 24px 6px;padding:15px;gap:13px}.audio-track{flex-basis:100%}.audio-actions{width:100%;gap:7px}.audio-actions .button{font-size:13px;padding:7px 10px;flex:1;white-space:nowrap}.volume-control{margin-left:0;width:100%}.volume-control input{flex:1}.audio-status{font-size:13px}#sound-toggle{font-size:13px;padding:7px 10px;min-height:40px}.audio-track>div>span{font-size:13px}.header-actions{gap:7px}}
 @media(max-width:420px){.site-header .brand-text{display:none}.audio-panel{margin-left:18px;margin-right:18px}.audio-actions .button{font-size:12px;padding:7px 8px}.site-header{padding-left:18px;padding-right:18px}}
+@media(max-width:680px){.audio-actions .button{flex:1 1 calc(50% - 7px);min-width:0}.audio-actions #test-incense,.audio-actions #test-sound{flex-basis:calc(50% - 7px)}}

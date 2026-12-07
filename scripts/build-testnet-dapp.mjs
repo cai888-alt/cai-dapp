@@ -14,8 +14,8 @@ html = html.replace(/<div class="preview-banner">.*?<\/div>/, '<div class="previ
 for (const file of ['styles.css', 'readability.css', 'audio.css']) html = html.replace(`href="./${file}"`, `href="../../${file}"`);
 html = html.replaceAll('./assets/', '../../assets/');
 html = html.replace(/<small class="demo-mark" hidden>.*?<\/small>/g, '');
-replace('<title>財 · 一炷清香，静候財来</title>', '<title>財 · 测试网上香挖矿</title>');
-replace('財 DApp 前端预览。上香参与、查看奖励与推荐关系。当前不启用真实收款或链上交易。', '財测试网 DApp。连接手机钱包，上香参与、绑定推荐人、查看并领取真实测试网奖励。');
+replace('<title>財 · 一炷清香，静候財来</title>', '<title>財 · 测试网点香招财</title>');
+replace('財 DApp 前端预览。点香招财、查看奖励与推荐关系。当前不启用真实收款或链上交易。', '財测试网 DApp。连接手机钱包，点香招财、绑定推荐人、查看并领取真实测试网奖励。');
 replace('<link rel="stylesheet" href="../../audio.css">', '<link rel="stylesheet" href="../../audio.css"><link rel="stylesheet" href="./live.css">');
 replace('<main id="main">', '<main id="main"><section class="live-status" aria-label="链上连接状态"><span id="data-status" role="status" aria-live="polite">正在连接测试网…</span><button class="text-button" id="refresh-chain" type="button">刷新数据</button><button class="button button-outline" id="switch-network" type="button" hidden>切换测试网</button></section><p class="transaction-status" id="transaction-status" role="status" aria-live="polite" hidden></p>');
 replace('<strong>10,000 <em>財</em></strong>', '<strong><span id="stat-emission">—</span> <em>財</em></strong>');

@@ -1,0 +1,34 @@
+{
+  "provider": "HeyGen Voice",
+  "model": "server-selected; not returned",
+  "voices": {
+    "incense": {
+      "file": "laicai-bright-v1.wav",
+      "spokenText": "来财来财",
+      "voiceName": "Mengyao - Punchy & Upbeat",
+      "voiceId": "976a1fdb2e944e639dd9a140eb18dc25",
+      "submittedText": "[happy] 来财来财！",
+      "language": "zh",
+      "speed": 1,
+      "durationSeconds": 1.9808843537414966,
+      "sampleRate": 44100,
+      "gain": 1.0,
+      "sha256": "3f8b4c18cc487e6e379bd0ae20a8db574a4295e5a01261a3cc6ba0e29a48e5b6",
+      "review": "PCM decoded and playback tested; timbre and exact spoken content need listener review. Provider timestamps include direction tags and are not used as a transcript."
+    },
+    "fortune": {
+      "file": "gongxi-gentle-v1.wav",
+      "spokenText": "恭喜发财",
+      "voiceName": "Guoliang - Warm & Resonant",
+      "voiceId": "1ddd191b2454466e9527983c9dcb4c14",
+      "submittedText": "[softly] 恭喜发财。",
+      "language": "zh",
+      "speed": 0.92,
+      "durationSeconds": 3.8422902494331064,
+      "sampleRate": 44100,
+      "gain": 0.8500259415247513,
+      "sha256": "81fdae3affc2538089db8eee4d599b946c0803e9cc5952b58d91ea73b6a32c8f",
+      "review": "PCM decoded and playback tested; timbre and exact spoken content need listener review. Provider timestamps include direction tags and are not used as a transcript."
+    }
+  }
+}

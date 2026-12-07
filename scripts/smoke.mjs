@@ -91,11 +91,17 @@ try {
   await page.waitForFunction(()=>{const sound=window.audioProbe;const data=new Float32Array(sound.analyser.fftSize);sound.analyser.getFloatTimeDomainData(data);return data.some(n=>Math.abs(n)>.005);});
   const fortuneDuration=await page.evaluate(async()=>(await import('./audio.js')).sound.buffers.get('fortune').duration);
   assert(fortuneDuration>1&&fortuneDuration<6);
+  await page.locator('#test-incense').click();
+  await page.waitForFunction(()=>{const sound=window.audioProbe;return [...sound.effects].some(source=>source.buffer===sound.buffers.get('incense'));});
+  const incenseDuration=await page.evaluate(()=>window.audioProbe.buffers.get('incense').duration);
+  assert(incenseDuration>1&&incenseDuration<4);
+  assert(Math.abs(incenseDuration-fortuneDuration)>.5, 'two distinct voice clips');
+  assert((await page.locator('#audio-status').textContent()).includes('来财来财'));
   await page.locator('#effects-toggle').click();
   assert(await page.evaluate(async()=>{const{sound}=await import('./audio.js');return !sound.effectsEnabled&&sound.effects.size===0;}));
   await page.locator('#effects-toggle').click();
   await page.evaluate(async()=>{const{sound}=await import('./audio.js');sound.stopEffects();window.audioStarts=[];});
-  checks.push('Actual music and prerecorded Chinese voice decode and produce audio without speechSynthesis; pause and mute work');
+  checks.push('Both new Chinese voice clips decode and play without speechSynthesis; separate audition buttons, pause and mute work');
 
   await page.locator('#demo-toggle').click();
   await page.getByRole('button', {name: '取消', exact: true}).click();
@@ -106,7 +112,7 @@ try {
   await page.locator('#participate-button').click();
   assert.equal(await page.locator('#referrer-input').inputValue(), '');
   await confirm(page);
-  await hasText(page, '#participate-label', '今日已上香');
+  await hasText(page, '#participate-label', '今日已点香');
   assert(await page.locator('#participate-button').isDisabled());
   assert.equal(await page.locator('#stat-addresses').textContent(), '129');
   assert((await page.locator('#shrine').getAttribute('class')).includes('lit'));
@@ -169,7 +175,7 @@ try {
   assert(await page.locator('#action-dialog').isVisible());
   await page.locator('#referrer-consent').check();
   await confirm(page);
-  await hasText(page, '#participate-label', '今日已上香');
+  await hasText(page, '#participate-label', '今日已点香');
   checks.push('Referral links require explicit consent before a local binding');
 
   for (const width of [320, 375, 390, 768]) {

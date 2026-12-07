@@ -4,16 +4,16 @@ export const feedback = `
 此浏览器不支持音频播放，请使用新版浏览器。|此瀏覽器不支援音訊播放，請使用新版瀏覽器。|Audio is unsupported. Use an updated browser.|音声未対応です。新しいブラウザをご利用ください。|오디오 미지원. 최신 브라우저를 사용하세요.
 新的参与周期已开始，正在核验链上资格；历史奖励继续保留。|新的參與週期已開始，正在核驗鏈上資格；歷史獎勵繼續保留。|A new participation period has started. Checking on-chain eligibility; past rewards remain.|新しい参加期間が始まりました。資格を確認中です。過去の報酬は保持されます。|새 참여 주기가 시작되었습니다. 온체인 자격 확인 중이며 이전 보상은 유지됩니다.
 財 · 一炷清香，静候財来|財 · 一炷清香，靜候財來|財 · A little incense, a little fortune|財 · 一筋のお香、福を待つ|財 · 한 줄기 향, 기다리는 행운
-財 · 测试网上香挖矿|財 · 測試網上香挖礦|財 · Testnet incense mining|財 · テストネットお香採掘|財 · 테스트넷 향 채굴
-財 · 加速测试上香挖矿|財 · 加速測試上香挖礦|財 · Accelerated test mining|財 · 高速テスト採掘|財 · 가속 테스트 채굴
-財 DApp 前端预览。上香参与、查看奖励与推荐关系。当前不启用真实收款或链上交易。|財 DApp 前端預覽。上香參與、查看獎勵與推薦關係。目前不啟用真實收款或鏈上交易。|財 DApp preview: incense participation, rewards and referrals. Real payments and on-chain transactions are disabled.|財 DAppプレビュー。お香で参加し、報酬と紹介を確認。実入金とオンチェーン取引は無効です。|財 DApp 미리보기: 향 참여, 보상 및 추천. 실제 결제와 온체인 거래는 비활성입니다.
-財测试网 DApp。连接手机钱包，上香参与、绑定推荐人、查看并领取真实测试网奖励。|財測試網 DApp。連接手機錢包，上香參與、綁定推薦人、查看並領取真實測試網獎勵。|財 testnet DApp. Connect a mobile wallet for incense, referrals and actual testnet reward claims.|財テストネットDApp。モバイルウォレットで点香・紹介登録・実際のテスト報酬受取。|財 테스트넷 DApp. 모바일 지갑 연결로 점향, 추천 등록, 실제 테스트 보상 수령.
+財 · 测试网点香招财|財 · 測試網點香招財|財 · Testnet incense mining|財 · テストネットお香採掘|財 · 테스트넷 향 채굴
+財 · 加速测试点香招财|財 · 加速測試點香招財|財 · Accelerated test mining|財 · 高速テスト採掘|財 · 가속 테스트 채굴
+財 DApp 前端预览。点香招财、查看奖励与推荐关系。当前不启用真实收款或链上交易。|財 DApp 前端預覽。點香招財、查看獎勵與推薦關係。目前不啟用真實收款或鏈上交易。|財 DApp preview: incense participation, rewards and referrals. Real payments and on-chain transactions are disabled.|財 DAppプレビュー。お香で参加し、報酬と紹介を確認。実入金とオンチェーン取引は無効です。|財 DApp 미리보기: 향 참여, 보상 및 추천. 실제 결제와 온체인 거래는 비활성입니다.
+財测试网 DApp。连接手机钱包，点香招财、绑定推荐人、查看并领取真实测试网奖励。|財測試網 DApp。連接手機錢包，點香招財、綁定推薦人、查看並領取真實測試網獎勵。|財 testnet DApp. Connect a mobile wallet for incense, referrals and actual testnet reward claims.|財テストネットDApp。モバイルウォレットで点香・紹介登録・実際のテスト報酬受取。|財 테스트넷 DApp. 모바일 지갑 연결로 점향, 추천 등록, 실제 테스트 보상 수령.
 已退出演示，恢复未部署状态。|已退出演示，恢復未部署狀態。|Exited demo; showing the undeployed preview.|デモを終了し、未公開プレビューに戻りました。|데모 종료, 미배포 미리보기로 돌아갑니다.
 体验財的日常|體驗財的日常|Try a day with 財|財の一日を体験|財의 하루 체험
 这是本地交互演示。页面中的地址数量、奖励和资金数据均为示例，不代表真实资产。|這是本機互動演示。頁面中的地址數量、獎勵和資金數據均為範例，不代表真實資產。|This is a local interactive demo. Address counts, rewards and funds are examples, not real assets.|端末内の操作デモです。アドレス数・報酬・資金は例で、実資産ではありません。|기기 내 상호작용 데모입니다. 주소 수, 보상, 자금은 예시이며 실제 자산이 아닙니다.
 演示不会发起转账、签名或授权，也不会扣除 BNB。演示中的参与和领取不会保存为链上记录。|演示不會發起轉帳、簽名或授權，也不會扣除 BNB。演示中的參與和領取不會儲存為鏈上記錄。|The demo sends no transfers, signatures or approvals and spends no BNB. Demo participation and claims are not recorded on-chain.|デモでは送金・署名・承認・BNB消費はなく、参加や受取もチェーンに記録しません。|데모는 전송·서명·승인이나 BNB 지출이 없습니다. 데모 참여·수령은 온체인에 기록되지 않습니다.
 进入演示|進入演示|Enter demo|デモへ|데모 시작
-已进入本地演示，可以体验上香和领取。|已進入本機演示，可以體驗上香和領取。|Demo ready. Try incense and reward claims.|デモ開始。点香と受取を体験できます。|데모 시작. 점향과 수령을 체험하세요.
+已进入本地演示，可以体验点香招财和领取。|已進入本機演示，可以體驗點香招財和領取。|Demo ready. Try incense and reward claims.|デモ開始。点香と受取を体験できます。|데모 시작. 점향과 수령을 체험하세요.
 这个分类暂时没有奖励|這個分類暫時沒有獎勵|No rewards in this category|この分類の報酬はありません|이 분류에 보상이 없습니다
 可切换其他分类查看演示记录。|可切換其他分類查看演示記錄。|Choose another category for demo records.|別の分類でデモ履歴をご覧ください。|다른 분류에서 데모 내역을 확인하세요.
 已完成|已完成|Done|完了|완료
@@ -22,7 +22,7 @@ export const feedback = `
 {0} 天|{0} 天|{0} days|{0}日|{0}일
 演示第一年 · 每日分配上限|演示第一年 · 每日分配上限|Demo year 1 · Daily allocation cap|デモ1年目 · 毎日の分配上限|데모 1년 차 · 일일 분배 상한
 本地演示 · 不铸造实际代币|本機演示 · 不鑄造實際代幣|Local demo · No real tokens minted|端末内デモ · 実際の発行なし|기기 내 데모 · 실제 토큰 발행 없음
-演示上香 · 0.001 BNB|演示上香 · 0.001 BNB|Demo incense · 0.001 BNB|デモ点香 · 0.001 BNB|데모 점향 · 0.001 BNB
+演示点香招财 · 0.001 BNB|演示點香招財 · 0.001 BNB|Demo incense · 0.001 BNB|デモ点香 · 0.001 BNB|데모 점향 · 0.001 BNB
 本地演示已记录。每天最多一份，重复付款不增加份额。|本機演示已記錄。每天最多一份，重複付款不增加份額。|Demo recorded. At most one share per day; duplicate payments add no shares.|デモ記録済み。1日1回まで、重複入金で口数は増えません。|데모 기록됨. 하루 한 번, 중복 결제는 지분을 늘리지 않습니다.
 本地演示，不扣 BNB。正式参与金额固定，Gas 另计。|本機演示，不扣 BNB。正式參與金額固定，Gas 另計。|Local demo, no BNB spent. Live participation uses a fixed amount plus Gas.|端末内デモ、BNB消費なし。実際の参加額は固定でGas別途。|기기 내 데모, BNB 지출 없음. 실제 참여금은 고정이며 Gas 별도.
 今日香已燃 · 演示成功|今日香已燃 · 演示成功|Today's incense is lit · Demo success|本日点香済み · デモ成功|오늘 점향 완료 · 데모 성공
@@ -46,11 +46,11 @@ export const feedback = `
 请填写推荐人地址。|請填寫推薦人地址。|Enter a referrer address.|紹介者アドレスを入力してください。|추천인 주소를 입력하세요.
 请填写有效且非零的钱包地址，并检查大小写校验。|請填寫有效且非零的錢包地址，並檢查大小寫校驗。|Enter a valid nonzero address and check its checksum.|有効な非ゼロアドレスとチェックサムを確認してください。|유효한 영 주소가 아닌 주소와 체크섬을 확인하세요.
 不能将自己绑定为推荐人。|不能將自己綁定為推薦人。|You cannot refer yourself.|自分を紹介者にできません。|자신을 추천인으로 등록할 수 없습니다.
-上香纳財 · 本地演示|上香納財 · 本機演示|Offer incense · Local demo|点香で財を · デモ|향 피우기 · 기기 내 데모
+点香招财 · 本地演示|點香招財 · 本機演示|Offer incense · Local demo|点香で財を · デモ|향 피우기 · 기기 내 데모
 演示参与金额为 0.001 BNB，不会打开钱包付款。每地址每天最多一份，当日结束后锁定 30 天。|演示參與金額為 0.001 BNB，不會開啟錢包付款。每地址每天最多一份，當日結束後鎖定 30 天。|Demo amount: 0.001 BNB; no wallet payment opens. One share per address per day, locked for 30 days after day-end.|デモは0.001 BNBでウォレット支払は開きません。各アドレス1日1回、日末から30 日ロック。|데모 금액 0.001 BNB, 지갑 결제를 열지 않습니다. 주소당 하루 한 번, 일 마감 후 30일 잠금.
 正式参与款用于买币加池，不是可赎回本金。|正式參與款用於買幣加池，不是可贖回本金。|Live funds buy tokens and add liquidity; they are not redeemable principal.|実際の参加金は購入・流動性追加用で、返還可能元本ではありません。|실제 참여금은 매수·유동성 추가용이며 상환 가능한 원금이 아닙니다.
 演示点香|演示點香|Light demo incense|デモ点香|데모 향 피우기
-演示上香成功，今日一份已记录。|演示上香成功，今日一份已記錄。|Demo incense lit. Today's share recorded.|デモ点香成功。本日の資格を記録しました。|데모 점향 성공. 오늘 지분 기록됨.
+演示点香成功，今日一份已记录。|演示點香成功，今日一份已記錄。|Demo incense lit. Today's share recorded.|デモ点香成功。本日の資格を記録しました。|데모 점향 성공. 오늘 지분 기록됨.
 合约尚未部署。可开启演示，体验一次性绑定。|合約尚未部署。可開啟演示，體驗一次性綁定。|Contract not deployed. Try one-time binding in the demo.|コントラクト未公開。デモで一度限りの登録を体験できます。|컨트랙트 미배포. 데모에서 한 번만 등록을 체험하세요.
 绑定推荐人 · 本地演示|綁定推薦人 · 本機演示|Bind referrer · Local demo|紹介者登録 · デモ|추천인 등록 · 데모
 首次未绑定的地址可以补绑一次。双方当天都参与，该直接关系当天为双方各增加 0.05 权重；不追溯历史日期。|首次未綁定的地址可以補綁一次。雙方當天都參與，該直接關係當天為雙方各增加 0.05 權重；不追溯歷史日期。|Unbound addresses may bind once later. Both participating today adds 0.05 weight to each for this direct relationship, without retroactive credit.|未登録なら後から一度登録可能。双方が当日参加で各0.05加算し、過去に遡りません。|미등록 주소는 나중에 한 번 등록 가능. 양쪽 당일 참여 시 직접 관계마다 각 0.05 가산, 소급 없음.
@@ -134,10 +134,10 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 请等待交易处理|請等待交易處理|Processing transaction|取引を処理中|거래 처리 중
 请切换 BSC 测试网|請切換 BSC 測試網|Switch to BSC testnet|BSCテストネットへ切替|BSC 테스트넷으로 전환하세요
 等待链上数据|等待鏈上數據|Waiting for chain data|チェーン情報を待機中|체인 데이터 대기 중
-今日已上香|今日已上香|Incense offered today|本日は点香済み|오늘 점향 완료
+今日已点香|今日已點香|Incense offered today|本日は点香済み|오늘 점향 완료
 等待挖矿启动|等待挖礦啟動|Waiting for mining to start|マイニング開始待ち|채굴 시작 대기
 当前仅限挖矿白名单|目前僅限挖礦白名單|Mining whitelist only|採掘ホワイトリスト限定|채굴 화이트리스트만 가능
-上香 · 0.001 tBNB|上香 · 0.001 tBNB|Offer incense · 0.001 tBNB|点香 · 0.001 tBNB|향 피우기 · 0.001 tBNB
+点香招财 · 0.001 tBNB|點香招財 · 0.001 tBNB|Light incense · 0.001 tBNB|点香招福 · 0.001 tBNB|향 피우기 · 0.001 tBNB
 新的一天已开始，正在核验链上资格；历史奖励继续保留。|新的一天已開始，正在核驗鏈上資格；歷史獎勵繼續保留。|A new day has started. Checking on-chain eligibility; past rewards remain.|新しい日が始まりました。資格を確認中です。過去の報酬は保持されます。|새 날이 시작되었습니다. 온체인 자격 확인 중이며 이전 보상은 유지됩니다.
 今日一份资格已在链上记录；无需重复付款。|今日一份資格已在鏈上記錄；無需重複付款。|Today's share is recorded on-chain. Do not pay again.|本日の資格は記録済みです。再入金は不要です。|오늘 지분이 온체인에 기록되었습니다. 다시 결제할 필요가 없습니다.
 仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。|僅挖參與當天，日終後鎖定 30 天。固定 0.001 tBNB，Gas 另計。|Mines only today, then locks for 30 days after day-end. Fixed 0.001 tBNB, plus Gas.|参加当日のみ採掘し、日末から30 日ロック。0.001 tBNB固定、Gas別途。|당일만 채굴하며 일 마감 후 30일 잠금됩니다. 0.001 tBNB 고정, Gas 별도.
@@ -186,7 +186,7 @@ BSC 测试网|BSC 測試網|BSC testnet|BSCテストネット|BSC 테스트넷
 {0}交易已确认。|{0}交易已確認。|{0} transaction confirmed.|{0}の取引を確認しました。|{0} 거래가 확인되었습니다.
 {0} 的交易已确认，请重新连接对应钱包查看。|{0} 的交易已確認，請重新連接對應錢包查看。|Transaction for {0} confirmed. Reconnect that wallet to view it.|{0}の取引を確認。該当ウォレットで再接続してください。|{0}의 거래가 확인되었습니다. 해당 지갑을 다시 연결하세요.
 交易已提交，当前确认未完成：{0}。请核对交易记录后再操作。|交易已提交，目前確認未完成：{0}。請核對交易記錄後再操作。|Submitted, but confirmation is incomplete: {0}. Check the transaction before retrying.|送信済み、確認未完了：{0}。再操作前に履歴を確認してください。|제출되었지만 확인 미완료: {0}. 다시 시도하기 전에 거래 내역을 확인하세요.
-上香参与当天挖矿|上香參與當天挖礦|Offer incense for today's mining|お香で当日の採掘に参加|향을 피워 당일 채굴 참여
+点香招财 · 当日挖矿|點香招財 · 當日挖礦|Offer incense for today's mining|お香で当日の採掘に参加|향을 피워 당일 채굴 참여
 向已核验测试网挖矿合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。|向已核驗測試網挖礦合約轉入 0.001 tBNB，Gas 另計。每地址每天最多一份。|Send 0.001 tBNB to the verified testnet mining contract, plus Gas. One share per address per day.|確認済みテスト採掘コントラクトへ0.001 tBNBを送ります。Gas別途、各アドレス1日1回まで。|검증된 테스트넷 채굴 컨트랙트에 0.001 tBNB를 전송합니다. Gas 별도, 주소당 하루 한 번.
 当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。|當日獎勵隨有效權重變化，日終確定，再鎖定 30 天。參與款用於買幣加池，不是可贖回本金。|Daily rewards depend on effective weight, finalize at day-end and lock for 30 days. Funds buy tokens and add liquidity; they are not redeemable principal.|当日の報酬はウェイトに応じて変わり、日末に確定後30 日ロック。資金は購入・流動性追加に使われ、返還可能な元本ではありません。|당일 보상은 가중치에 따라 변하며 일 마감 확정 후 30일 잠금됩니다. 참여금은 매수와 유동성 추가용이며 상환 가능한 원금이 아닙니다.
 确认，打开钱包|確認，開啟錢包|Confirm & open wallet|確認してウォレットを開く|확인 후 지갑 열기

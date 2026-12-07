@@ -159,13 +159,13 @@ try {
     await shrine.evaluate(async () => { const { sound } = await import('../../../audio.js'); window.effects = []; const play = sound.playEffect.bind(sound); sound.playEffect = name => { window.effects.push(name); return play(name); }; });
     const dayA = Number(await mining.currentDay());
     await shrine.locator('#participate-button').click(); await shrine.locator('#dialog-confirm').click();
-    await shrine.waitForFunction(() => document.querySelector('#participate-label').textContent === '本期已上香');
+    await shrine.waitForFunction(() => document.querySelector('#participate-label').textContent === '本期已点香');
     assert.equal(await mining.participated(dayA, MANAGER), true);
     assert.equal(await shrine.locator('#estimated-amount').textContent(), '10,000');
     const warpAndRead = async timestamp => { await rpc('evm_setNextBlockTimestamp', [timestamp]); await rpc('evm_mine'); await shrine.locator('#refresh-chain').click(); await shrine.waitForFunction(() => !document.querySelector('#refresh-chain').disabled); };
     await warpAndRead(start + (dayA + 1) * 60);
     await shrine.locator('#participate-button').click(); await shrine.locator('#dialog-confirm').click();
-    await shrine.waitForFunction(() => document.querySelector('#participate-label').textContent === '本期已上香');
+    await shrine.waitForFunction(() => document.querySelector('#participate-label').textContent === '本期已点香');
     await warpAndRead(start + (dayA + 31) * 60 - 1);
     assert.equal(await shrine.locator('#claim-all').isDisabled(), true);
     assert.equal(await shrine.locator('#locked-amount').textContent(), '20,000');

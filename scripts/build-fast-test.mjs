@@ -71,7 +71,7 @@ fs.writeFileSync(path.join(dappRoot, 'app.js'), periodCopy(app));
 fs.writeFileSync(path.join(dappRoot, 'client.js'), periodCopy(fs.readFileSync('dapp/client.js', 'utf8')));
 let html = fs.readFileSync('dist/testnet/dapp/index.html', 'utf8').replaceAll('"../../', '"../../../');
 html = one(html, '<strong>BSC 测试网</strong>', '<strong>加速测试 · 1 分钟一期</strong>');
-html = one(html, '<title>財 · 测试网上香挖矿</title>', '<title>財 · 加速测试上香挖矿</title>');
+html = one(html, '<title>財 · 测试网点香招财</title>', '<title>財 · 加速测试点香招财</title>');
 html = one(html, '<main id="main">', '<main id="main"><section class="live-status"><strong>独立加速测试：每期 1 分钟，期末再锁定 30 分钟。</strong><span>正式规则仍为一天一期、日终后锁定 30 天。每 365 个测试周期减半；测试币无实际价值。</span><a href="../" class="text-link">部署或恢复加速测试合约</a></section>');
 html = periodCopy(html);
 // Restore the explicit comparison with production after converting test-only descriptions.

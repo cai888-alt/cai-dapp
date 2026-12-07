@@ -7,7 +7,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../fronten
 const failures=[];
 if(CONFIG.mode!=='preview'||CONFIG.transactionsEnabled)failures.push('Preview mode must remain enabled');
 if(!isAddress(CONFIG.manager))failures.push('Manager address checksum is invalid');
-for(const name of ['gongxi-facai.wav','incense-garden.wav','incense-bell.wav']){
+for(const name of ['gongxi-gentle-v1.wav','incense-garden.wav','laicai-bright-v1.wav']){
   const target=path.join(root,'assets','audio',name);
   if(!fs.existsSync(target)){failures.push('Missing sound: '+name);continue;}
   const bytes=fs.readFileSync(target);

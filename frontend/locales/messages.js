@@ -13,7 +13,7 @@ export const messages = `
 进入测试网 DApp →|進入測試網 DApp →|Open testnet DApp →|テストネット DApp へ →|테스트넷 DApp 열기 →
 財 首页|財 首頁|財 home|財 ホーム|財 홈
 主要导航|主要導覽|Main navigation|メインナビゲーション|주 메뉴
-上香挖矿|上香挖礦|Incense mining|お香でマイニング|향 피우기 채굴
+点香招财|點香招財|Light incense for luck|お香で福を招く|향 피워 복 부르기
 我的財库|我的財庫|My rewards|マイ報酬|내 보상
 推荐有礼|推薦有禮|Referrals|紹介|추천
 链上数据|鏈上數據|On-chain data|オンチェーンデータ|온체인 데이터
@@ -116,7 +116,7 @@ Gas 与 DEX 费用另计|Gas 與 DEX 費用另計|Gas and DEX fees extra|Gas・D
 查看资金规则|查看資金規則|Read fund rules|資金ルールを確認|자금 규칙 보기
 参与步骤|參與步驟|How to participate|参加の流れ|참여 방법
 使用支持 BNB Chain 的钱包|使用支援 BNB Chain 的錢包|Use a BNB Chain wallet|BNB Chain対応ウォレットを使用|BNB Chain 지원 지갑 사용
-上香参与|上香參與|Offer incense|お香で参加|향 피워 참여
+点香招财|點香招財|Light incense for luck|お香で福を招く|향 피워 복 부르기
 每地址每日最多一份|每地址每日最多一份|One share per address per day|各アドレス1日1回まで|주소당 하루 한 번
 静候解锁|靜候解鎖|Wait for unlock|解除を待つ|잠금 해제 대기
 当日结束后锁定 30 天|當日結束後鎖定 30 天|Locked for 30 days after day-end|当日終了後30 日間ロック|당일 종료 후 30일 잠금
@@ -137,6 +137,10 @@ Gas 与 DEX 费用另计|Gas 與 DEX 費用另計|Gas and DEX fees extra|Gas・D
 音效：开|音效：開|Sound: on|効果音：オン|효과음: 켬
 音效：关|音效：關|Sound: off|効果音：オフ|효과음: 끔
 试听恭喜发财|試聽恭喜發財|Play blessing|祝福の声を試聴|축복 음성 듣기
+试听来财来财|試聽來財來財|Play incense voice|点香の声を試聴|점향 음성 듣기
+正在试听“来财来财”，点香成功后也会播放。|正在試聽「來財來財」，點香成功後也會播放。|Playing the incense blessing, also heard after successful participation.|点香の祝福を試聴中。参加成功時にも再生します。|점향 축복 음성 재생 중. 참여 성공 후에도 재생됩니다.
+正在试听“恭喜发财”，领取成功后也会播放。|正在試聽「恭喜發財」，領取成功後也會播放。|Playing the reward blessing, also heard after a successful claim.|受取の祝福を試聴中。受取成功時にも再生します。|수령 축복 음성 재생 중. 수령 성공 후에도 재생됩니다.
+正在播放国风轻音乐；祝福语音播放时，音乐会自动降低音量。|正在播放國風輕音樂；祝福語音播放時，音樂會自動降低音量。|Instrumental music is playing; it softens during either blessing.|BGM再生中。祝福の音声に合わせて音量を下げます。|배경 음악 재생 중입니다. 축복 음성 동안 음악 소리가 줄어듭니다.
 音量|音量|Volume|音量|음량
 点击“播放音乐”开启背景音乐；点香和领取各有提示音。|點擊「播放音樂」開啟背景音樂；點香和領取各有提示音。|Play music to start the background track. Incense and claims have their own sounds.|「音楽を再生」でBGMを開始。点香と受取には効果音があります。|음악 재생을 누르면 배경 음악이 시작됩니다. 점향과 수령에는 각각 효과음이 있습니다.
 音量为零，调高后即可听到声音。|音量為零，調高後即可聽到聲音。|Volume is zero. Turn it up to hear sound.|音量が0です。上げると音が聞こえます。|음량이 0입니다. 음량을 올려주세요.

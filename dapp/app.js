@@ -38,7 +38,7 @@ function saveHistory(item) {
   try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch { /* History is optional; rewards always come from chain. */ }
   renderHistory();
 }
-const names = { participate: '上香参与', bindReferrer: '绑定推荐人', claim: '领取財', update: '更新价格参考', processLiquidity: '处理加池款' };
+const names = { participate: '点香招财', bindReferrer: '绑定推荐人', claim: '领取財', update: '更新价格参考', processLiquidity: '处理加池款' };
 function renderHistory() {
   const list = $('transaction-history'); list.replaceChildren();
   const rows = history.filter(row => same(row.account, client?.account));
@@ -110,7 +110,7 @@ function renderControls() {
   $('connect-wallet').disabled = busy; text('wallet-label', client?.account ? short(client.account) : '连接钱包');
   $('switch-network').hidden = !client?.account || client.chainId === 97; $('switch-network').disabled = busy;
   $('participate-button').disabled = busy || Boolean(client?.account && (!allowed || !permitted || user?.participated));
-  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : user?.participated ? '今日已上香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '上香 · 0.001 tBNB');
+  text('participate-label', busy ? '请等待交易处理' : !client?.account ? '连接钱包参与' : client.chainId !== 97 ? '请切换 BSC 测试网' : !fresh || expired ? '等待链上数据' : user?.participated ? '今日已点香' : !permitted ? snapshot?.phase === 0 ? '等待挖矿启动' : '当前仅限挖矿白名单' : '点香招财 · 0.001 tBNB');
   text('participation-note', expired ? '新的参与周期已开始，正在核验链上资格；历史奖励继续保留。' : user?.participated ? '今日一份资格已在链上记录；无需重复付款。' : '仅挖参与当天，日终后锁定 30 天。固定 0.001 tBNB，Gas 另计。');
   renderIncense();
   $('claim-all').disabled = !allowed || !user || user.sums[2] === 0n;
@@ -284,7 +284,7 @@ async function participate() {
   if (!writable()) return;
   const version = client.version;
   const fields = same(snapshot.user.referrer, ZeroAddress) ? referrerFields(false) : null;
-  const yes = await dialog({ title: '上香参与当天挖矿', paragraphs: ['向已核验测试网挖矿合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。', '当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。'], extra: fields?.container, confirm: '确认，打开钱包', check: fields?.check });
+  const yes = await dialog({ title: '点香招财 · 当日挖矿', paragraphs: ['向已核验测试网挖矿合约转入 0.001 tBNB，Gas 另计。每地址每天最多一份。', '当日奖励随有效权重变化，日终确定，再锁定 30 天。参与款用于买币加池，不是可赎回本金。'], extra: fields?.container, confirm: '确认，打开钱包', check: fields?.check });
   if (yes && version === client.version) await perform('participate', [fields?.address() ?? ZeroAddress]);
 }
 async function bind() {

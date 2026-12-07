@@ -1,7 +1,7 @@
 const urls={
   music:new URL('./assets/audio/incense-garden.wav',import.meta.url),
-  incense:new URL('./assets/audio/incense-bell.wav',import.meta.url),
-  fortune:new URL('./assets/audio/gongxi-facai.wav',import.meta.url)
+  incense:new URL('./assets/audio/laicai-bright-v1.wav',import.meta.url),
+  fortune:new URL('./assets/audio/gongxi-gentle-v1.wav',import.meta.url)
 };
 
 class SoundEngine extends EventTarget {
@@ -75,8 +75,8 @@ class SoundEngine extends EventTarget {
       this.stopEffects();
       const source=this.context.createBufferSource();source.buffer=buffer;source.connect(this.effectsGain);
       this.effects.add(source);
-      if(name==='fortune')this.musicGain.gain.setTargetAtTime(.07,this.context.currentTime,.03);
-      source.onended=()=>{source.disconnect();this.effects.delete(source);if(!this.effects.size)this.musicGain.gain.setTargetAtTime(.38,this.context.currentTime,.18);};
+      this.musicGain.gain.setTargetAtTime(.07,this.context.currentTime,.03);
+      source.onended=()=>{source.disconnect();this.effects.delete(source);if(!this.effects.size)this.musicGain.gain.setTargetAtTime(.38,this.context.currentTime,.18);this.emit();};
       source.start();this.emit();return true;
     }catch{this.fail('音效未能播放，请点击“试听恭喜发财”重试。');return false;}
   }

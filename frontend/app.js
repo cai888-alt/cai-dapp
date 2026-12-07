@@ -37,7 +37,7 @@ async function enableDemo() {
   if (busy) return;
   if (demo) { demo = false; render(); toast('已退出演示，恢复未部署状态。'); return; }
   const confirmed = await dialog({title:'体验財的日常', paragraphs:['这是本地交互演示。页面中的地址数量、奖励和资金数据均为示例，不代表真实资产。','演示不会发起转账、签名或授权，也不会扣除 BNB。演示中的参与和领取不会保存为链上记录。'],confirm:'进入演示'});
-  if (confirmed) { demo = true; state = createDemo(); tab = 'all'; render(); toast('已进入本地演示，可以体验上香和领取。'); }
+  if (confirmed) { demo = true; state = createDemo(); tab = 'all'; render(); toast('已进入本地演示，可以体验点香招财和领取。'); }
 }
 function renderLedger() {
   $('reward-rows').replaceChildren();
@@ -81,7 +81,7 @@ function render() {
   text('claim-helper',demo?'本地演示 · 不铸造实际代币':'尚未接入已部署合约');
   $('claim-all').disabled=!demo||totals?.claimable===0n||busy;
   $('participate-button').disabled=busy||(demo&&state.participated);
-  text('participate-label',demo?(state.participated?'今日已上香':'演示上香 · 0.001 BNB'):'开启演示体验');
+  text('participate-label',demo?(state.participated?'今日已点香':'演示点香招财 · 0.001 BNB'):'开启演示体验');
   text('participation-note',demo?(state.participated?'本地演示已记录。每天最多一份，重复付款不增加份额。':'本地演示，不扣 BNB。正式参与金额固定，Gas 另计。'):'演示不调用钱包，不扣 BNB，也不产生真实奖励。');
   renderIncense();
   text('account-caption',demo?'以下均为本地演示奖励':wallet?(wallet.chainId===56?'已连接 BNB Chain · 余额 '+formatUnits(wallet.balance??0n,5)+' BNB':'当前钱包不在 BNB Chain；预览不发起交易'):'连接钱包，查看你的链上身份');
@@ -129,11 +129,11 @@ function validateRef(input, consent, required=false) {
 async function participate() {
   if(!demo){await enableDemo();return;}if(busy||state.participated)return;
   const field=state.referrer?null:referrerInput(incomingReferrer??'');
-  const confirmed=await dialog({title:'上香纳財 · 本地演示',paragraphs:['演示参与金额为 0.001 BNB，不会打开钱包付款。每地址每天最多一份，当日结束后锁定 30 天。','正式参与款用于买币加池，不是可赎回本金。'],extra:field?.container,confirm:'演示点香',check:()=>!field||validateRef(field.input.value,field.checkbox.checked)});
+  const confirmed=await dialog({title:'点香招财 · 本地演示',paragraphs:['演示参与金额为 0.001 BNB，不会打开钱包付款。每地址每天最多一份，当日结束后锁定 30 天。','正式参与款用于买币加池，不是可赎回本金。'],extra:field?.container,confirm:'演示点香',check:()=>!field||validateRef(field.input.value,field.checkbox.checked)});
   if(!confirmed||!demo||busy||state.participated)return;
   busy=true;render();await new Promise(resolve=>setTimeout(resolve,550));
   if(field?.input.value.trim())state.referrer=checksumAddress(field.input.value.trim());
-  state.participated=true;state.litAt=Date.now()/1000;busy=false;render();void sound.playEffect('incense');toast('演示上香成功，今日一份已记录。');
+  state.participated=true;state.litAt=Date.now()/1000;busy=false;render();void sound.playEffect('incense');toast('演示点香成功，今日一份已记录。');
 }
 async function bind() {
   if(!demo){toast('合约尚未部署。可开启演示，体验一次性绑定。');return;}if(state.referrer||busy)return;
